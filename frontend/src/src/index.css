@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  margin: 0;
+  background-color: #0d0d0d;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -0.011em;
+}
+
+/* Headings everywhere use the display face by default, tightened up so
+   they read as a deliberate type choice instead of default browser bold */
+h1, h2, h3, h4 {
+  font-family: '"Space Grotesk"', sans-serif;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* Numbers (scores, stats, counters) line up better and feel less "wobbly"
+   when they use tabular figures instead of proportional digit widths */
+.font-mono, code, pre {
+  font-feature-settings: "tnum", "zero";
+  letter-spacing: -0.01em;
+}
+
+/* Dark scrollbar for the whole app */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #3f3f3f;
+  border-radius: 8px;
+  border: 2px solid #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #575757;
+}
+
+* {
+  scrollbar-color: #3f3f3f #0d0d0d;
+  scrollbar-width: thin;
+}
+
+/* ================= PREMIUM POLISH LAYER ================= */
+/* Applies site-wide so every page benefits without per-page rewrites */
+
+/* Smooth, snappy transitions on anything interactive */
+button, a, input, select, textarea, [role="button"] {
+  transition: background-color 0.18s ease, border-color 0.18s ease,
+              color 0.18s ease, transform 0.15s ease, box-shadow 0.2s ease,
+              opacity 0.18s ease;
+}
+
+/* Buttons read as more deliberate/premium with a touch of weight + tracking,
+   instead of default browser button typography */
+button {
+  font-family: inherit;
+  letter-spacing: -0.005em;
+}
+
+/* Buttons get a tasteful lift + glow on hover/press instead of a flat color swap */
+button:not(:disabled):hover, a:hover {
+  transform: translateY(-1px);
+}
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Cards — every rounded bordered panel gets a subtle hover lift */
+.rounded-xl.border, .rounded-2xl.border {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+button.rounded-xl.border:hover, a.rounded-xl.border:hover,
+button.rounded-2xl.border:hover, a.rounded-2xl.border:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+}
+body.light-mode button.rounded-xl.border:hover, body.light-mode a.rounded-xl.border:hover,
+body.light-mode button.rounded-2xl.border:hover, body.light-mode a.rounded-2xl.border:hover {
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.18);
+}
+
+/* Crisp, on-brand focus ring instead of the browser default */
+:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Lime text-selection to match the brand instead of default blue */
+::selection {
+  background-color: #a3e635;
+  color: #0a0a0a;
+}
+
+/* Gentle page-load fade so navigating between pages feels intentional, not jarring */
+@keyframes codify-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+main {
+  animation: codify-fade-in 0.28s ease both;
+}
+
+/* Staggered entrance for dashboard stat cards — each card fades up slightly
+   after the last, driven by an inline animation-delay per card */
+.stagger-fade {
+  animation: codify-fade-in 0.4s ease both;
+}
+
+/* Reusable premium gradient-text utility for hero/brand headings */
+.gradient-text {
+  background: linear-gradient(90deg, #a3e635 0%, #65a30d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smoother scrollbar hover transition */
+::-webkit-scrollbar-thumb {
+  transition: background-color 0.2s ease;
+}
+/* ================= END PREMIUM POLISH LAYER ================= */
+
+/* ================= LIGHT MODE ================= */
+/* Toggled by adding class="light-mode" to <body> */
+
+body.light-mode {
+  background-color: #ffffff;
+}
+
+body.light-mode ::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+
+body.light-mode ::-webkit-scrollbar-thumb {
+  background-color: #c4c4c4;
+  border: 2px solid #f0f0f0;
+}
+
+body.light-mode * {
+  scrollbar-color: #c4c4c4 #f0f0f0;
+}
+
+body.light-mode .bg-black {
+  background-color: #ffffff !important;
+}
+
+body.light-mode .bg-neutral-950 {
+  background-color: #f7f7f7 !important;
+}
+
+body.light-mode .bg-neutral-900 {
+  background-color: #f3f3f3 !important;
+}
+
+body.light-mode .bg-neutral-800 {
+  background-color: #e5e5e5 !important;
+}
+
+body.light-mode .bg-neutral-700 {
+  background-color: #d4d4d4 !important;
+}
+
+body.light-mode .bg-neutral-600 {
+  background-color: #b5b5b5 !important;
+}
+
+body.light-mode .border-neutral-800 {
+  border-color: #dcdcdc !important;
+}
+
+body.light-mode .border-neutral-700 {
+  border-color: #c4c4c4 !important;
+}
+
+body.light-mode .text-white {
+  color: #111111 !important;
+}
+
+body.light-mode .text-neutral-100 {
+  color: #111111 !important;
+}
+
+body.light-mode .text-neutral-200 {
+  color: #1f1f1f !important;
+}
+
+body.light-mode .text-neutral-300 {
+  color: #3a3a3a !important;
+}
+
+body.light-mode .text-neutral-400 {
+  color: #575757 !important;
+}
+
+body.light-mode .text-neutral-500 {
+  color: #6f6f6f !important;
+}
+
+body.light-mode .text-neutral-600 {
+  color: #8a8a8a !important;
+}
+
+body.light-mode .bg-lime-950 {
+  background-color: #eaffd6 !important;
+}
+
+body.light-mode .bg-lime-900 {
+  background-color: #dcf7bf !important;
+}
+
+body.light-mode .border-lime-900 {
+  border-color: #b9e896 !important;
+}
+
+/* Podium / highlighted rank-1 cards on leaderboards */
+body.light-mode .bg-lime-400\/10 {
+  background-color: #eaffd6 !important;
+}
+
+body.light-mode .border-lime-400\/40 {
+  border-color: #a3d977 !important;
+}
+
+body.light-mode .bg-lime-400\/20 {
+  background-color: #d7f7ab !important;
+}
+
+body.light-mode .bg-red-950 {
+  background-color: #ffe9e9 !important;
+}
+
+body.light-mode .border-red-900 {
+  border-color: #f3b8b8 !important;
+}
+
+/* Sidebar hover — lime instead of dark/gray in light mode */
+body.light-mode aside .hover\:bg-neutral-900:hover {
+  background-color: #eaffd6 !important;
+  color: #1a1a1a !important;
+}
+
+body.light-mode aside .hover\:text-white:hover {
+  color: #1a1a1a !important;
+}
+
+/* Certificate printing — isolate just the certificate card, hide the rest of the app */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .certificate-print-area,
+  .certificate-print-area * {
+    visibility: visible;
+  }
+  .certificate-print-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}
+
+/* Sticky landing-page header uses bg-black/70 (opacity modifier), which the
+   plain .bg-black override above doesn't catch */
+body.light-mode .bg-black\/70 {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Landing-page code mockup: readable syntax colours on light backgrounds */
+body.light-mode .code-mockup .text-amber-300 {
+  color: #b45309 !important;
+}
+
+body.light-mode .code-mockup .text-lime-400 {
+  color: #4d7c0f !important;
+}
+
+/* Light-mode hover states. The overrides above only cover the resting classes,
+   so hover:bg-neutral-* / hover:text-white kept their dark-theme colours
+   (dark background + dark text, e.g. in the language dropdown). */
+body.light-mode .hover\:bg-neutral-900:hover,
+body.light-mode .hover\:bg-neutral-800:hover {
+  background-color: #eaffd6 !important;
+}
+
+body.light-mode .hover\:bg-neutral-800\/50:hover,
+body.light-mode .hover\:bg-neutral-800\/30:hover {
+  background-color: rgba(163, 217, 119, 0.18) !important;
+}
+
+body.light-mode .hover\:bg-neutral-700:hover {
+  background-color: #d4d4d4 !important;
+}
+
+body.light-mode .hover\:text-white:hover {
+  color: #111111 !important;
+}
+
+body.light-mode .hover\:border-neutral-500:hover,
+body.light-mode .hover\:border-neutral-600:hover {
+  border-color: #8a8a8a !important;
+}

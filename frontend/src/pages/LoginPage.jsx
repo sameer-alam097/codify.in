@@ -1,10 +1,16 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { loginUser } from '../services/authService.js'
+import { useTranslation } from 'react-i18next'
+import { GoogleLogin } from '@react-oauth/google'
+import { loginUser, googleAuth } from '../services/authService.js'
+import AuthSidePanel from '../components/AuthSidePanel.jsx'
+import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
 
 function LoginPage() {
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
 
   const [errorMessage, setErrorMessage] = useState('')
 
@@ -19,11 +25,12 @@ function LoginPage() {
     setIsSubmitting(true)
 
     try {
-      const { token, role, name } = await loginUser({ email, password })
+      const { token, role, name, email: userEmail } = await loginUser({ email, password })
 
       localStorage.setItem('token', token)
       localStorage.setItem('role', role)
       localStorage.setItem('name', name)
+      localStorage.setItem('email', userEmail)
 
       if (role === 'ADMIN') {
         navigate('/admin')
@@ -39,72 +46,143 @@ function LoginPage() {
     }
   }
 
+  function goAfterLogin(role) {
+    if (role === 'ADMIN') {
+      navigate('/admin')
+    } else {
+      navigate('/user')
+    }
+  }
+
+  async function handleGoogleSuccess(credentialResponse) {
+    setErrorMessage('')
+    try {
+      const { token, role, name, email: userEmail } = await googleAuth(credentialResponse.credential)
+      localStorage.setItem('token', token)
+      localStorage.setItem('role', role)
+      localStorage.setItem('name', name)
+      localStorage.setItem('email', userEmail)
+      goAfterLogin(role)
+    } catch (error) {
+      setErrorMessage(error.message)
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center px-4">
+    <div className="min-h-screen bg-black flex">
 
-      <div className="w-full max-w-md bg-neutral-900 rounded-2xl p-8 shadow-lg border border-neutral-800">
+      <AuthSidePanel />
 
-        <h1 className="text-2xl font-bold text-white mb-1 text-center">
-          Welcome Back
-        </h1>
-        <p className="text-neutral-400 text-sm text-center mb-6">
-          Log in to continue to your dashboard
-        </p>
+      <div className="w-full lg:w-1/2 flex items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md">
 
-        <form onSubmit={handleLoginSubmit}>
+          <div className="flex items-center justify-between mb-6">
+            <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-lime-400 transition">
+              ← {t('common.backToHome')}
+            </Link>
+            <LanguageSwitcher />
+          </div>
 
-          {errorMessage && (
-            <div className="mb-4 px-4 py-2 rounded-lg bg-red-950 border border-red-900 text-red-400 text-sm">
-              {errorMessage}
-            </div>
-          )}
-
-          <label className="block text-sm text-neutral-300 mb-1">
-            Email
-          </label>
-          <input
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@example.com"
-            required
-            className="w-full mb-4 px-4 py-2 rounded-lg bg-neutral-800 text-white
-                       border border-neutral-700 focus:outline-none
-                       focus:border-lime-400"
-          />
-
-          <label className="block text-sm text-neutral-300 mb-1">
-            Password
-          </label>
-          <input
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            placeholder="Enter your password"
-            required
-            className="w-full mb-6 px-4 py-2 rounded-lg bg-neutral-800 text-white
-                       border border-neutral-700 focus:outline-none
-                       focus:border-lime-400"
-          />
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full py-2 rounded-lg bg-lime-400 text-black font-semibold
-                       hover:bg-lime-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isSubmitting ? 'Logging in...' : 'Log In'}
-          </button>
-
-        </form>
-
-        <p className="text-neutral-500 text-xs text-center mt-6">
-          Don't have an account?{' '}
-          <Link to="/signup" className="text-lime-400 hover:underline">
-            Sign up
+          <Link to="/" className="flex lg:hidden items-center justify-center gap-2 text-center font-display font-bold text-lg text-white mb-8">
+            <span className="w-7 h-7 rounded-lg bg-lime-400 text-black flex items-center justify-center text-sm font-mono">
+              {'</>'}
+            </span>
+            Codify.in
           </Link>
-        </p>
 
+          <h1 className="font-display text-3xl font-bold text-white mb-1">
+            {t('auth.welcomeBack')}
+          </h1>
+          <p className="text-neutral-400 text-sm mb-8">
+            {t('auth.logInSubtitle')}
+          </p>
+
+          <form onSubmit={handleLoginSubmit}>
+
+            {errorMessage && (
+              <div className="mb-4 px-4 py-2 rounded-lg bg-red-950 border border-red-900 text-red-400 text-sm">
+                {errorMessage}
+              </div>
+            )}
+
+            <label className="block text-sm text-neutral-300 mb-1">
+              {t('auth.email')}
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
+              required
+              className="w-full mb-4 px-4 py-2.5 rounded-lg bg-neutral-900 text-white
+                         border border-neutral-800 focus:outline-none
+                         focus:border-lime-400 transition"
+            />
+
+            <label className="block text-sm text-neutral-300 mb-1">
+              {t('auth.password')}
+            </label>
+            <div className="relative mb-6">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="Enter your password"
+                required
+                className="w-full px-4 py-2.5 pr-10 rounded-lg bg-neutral-900 text-white
+                           border border-neutral-800 focus:outline-none
+                           focus:border-lime-400 transition"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white text-sm"
+              >
+                {showPassword ? '🙈' : '👁️'}
+              </button>
+            </div>
+
+            <div className="text-right -mt-4 mb-6">
+              <Link to="/forgot-password" className="text-xs text-lime-400 hover:underline">
+                {t('auth.forgotPassword')}
+              </Link>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full py-2.5 rounded-lg bg-lime-400 text-black font-semibold
+                         hover:bg-lime-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isSubmitting ? t('auth.loggingIn') : t('common.logIn')}
+            </button>
+
+          </form>
+
+          <div className="flex items-center gap-3 my-6">
+            <div className="flex-1 h-px bg-neutral-800" />
+            <span className="text-xs text-neutral-500">{t('common.or')}</span>
+            <div className="flex-1 h-px bg-neutral-800" />
+          </div>
+
+          <div className="flex justify-center [&>div]:w-full">
+            <GoogleLogin
+              onSuccess={handleGoogleSuccess}
+              onError={() => setErrorMessage(t('auth.googleSignInFailed'))}
+              theme="filled_black"
+              shape="pill"
+              width="100%"
+            />
+          </div>
+
+          <p className="text-neutral-500 text-sm mt-6">
+            {t('auth.dontHaveAccount')}{' '}
+            <Link to="/signup" className="text-lime-400 hover:underline">
+              {t('common.signUp')}
+            </Link>
+          </p>
+
+        </div>
       </div>
     </div>
   )
