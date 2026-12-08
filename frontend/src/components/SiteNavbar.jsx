@@ -1,5 +1,6 @@
 import LogoMark from './LogoMark';
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import ThemeToggle from './ThemeToggle.jsx'
@@ -74,6 +75,8 @@ export default function SiteNavbar() {
   const [moreOpen, setMoreOpen] = useState(false)
   const [userOpen, setUserOpen] = useState(false)
   const userRef = useRef(null)
+  const headerRef = useRef(null)
+  const [menuTop, setMenuTop] = useState(64)
 
   const loggedIn = Boolean(auth.token)
   const isAdmin = auth.role === 'ADMIN'
@@ -97,6 +100,18 @@ export default function SiteNavbar() {
     document.addEventListener('mousedown', outside)
     return () => document.removeEventListener('mousedown', outside)
   }, [])
+
+  // Mobile menu is rendered in a portal (backdrop-filter on the header would
+  // otherwise trap `position: fixed`), so measure where the header ends.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const measure = () => {
+      if (headerRef.current) setMenuTop(Math.round(headerRef.current.getBoundingClientRect().bottom))
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [mobileOpen])
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
@@ -140,6 +155,7 @@ export default function SiteNavbar() {
 
   return (
     <header
+      ref={headerRef}
       className={`site-navbar sticky top-0 z-50 w-full border-b transition-colors ${
         scrolled ? 'border-border bg-surface/90 backdrop-blur-xl shadow-lg' : 'border-border bg-bg/70 backdrop-blur-md'
       }`}
@@ -254,6 +270,7 @@ export default function SiteNavbar() {
 
         {/* Mobile controls */}
         <div className="flex lg:hidden ml-auto items-center gap-2">
+          <LanguageSwitcher />
           <ThemeToggle />
           <button aria-label="Menu" onClick={() => setMobileOpen((v) => !v)} className="grid size-9 place-items-center rounded-full border border-border bg-surface text-foreground">
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -264,8 +281,8 @@ export default function SiteNavbar() {
       </div>
 
       {/* Mobile menu */}
-      {mobileOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-bg px-8 py-5 border-t border-border">
+      {mobileOpen && createPortal(
+        <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-bg px-8 py-5 border-t border-border" style={{ top: menuTop }}>
           <div className="flex flex-col gap-1">
             {[...visibleMain, ...visibleLearn, ...moreItems].map((l) => (
               <Link key={l.to} to={l.to} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-foreground hover:bg-surface-2">
@@ -275,7 +292,6 @@ export default function SiteNavbar() {
             ))}
           </div>
           <div className="mt-5 flex flex-col gap-3 border-t border-border pt-5">
-            <LanguageSwitcher />
             {loggedIn ? (
               <>
                 <Link to={dashPath} className="rounded-xl bg-accent py-3 text-center text-sm font-bold text-black">{dashLabel}</Link>
@@ -288,7 +304,8 @@ export default function SiteNavbar() {
               </>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </header>
   )
