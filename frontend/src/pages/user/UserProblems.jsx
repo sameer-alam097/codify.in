@@ -223,7 +223,9 @@ function UserProblemsPage() {
     return { total: problems.length, solved: problems.filter((p) => solvedIds.has(p.id)).length, byLevel }
   }, [problems, solvedIds])
 
-  const visibleTopics = topicList.filter((topic) => !hasFilter || filteredProblems.some((p) => p.topic === topic))
+  // fixed topics first, then any new topic that came from the problems (e.g. Bulk Add)
+  const topics = useMemo(() => [...topicList, ...new Set(problems.map((p) => p.topic).filter((t) => t && !topicList.includes(t)))], [problems])
+  const visibleTopics = topics.filter((topic) => !hasFilter || filteredProblems.some((p) => p.topic === topic))
   const allOpen = visibleTopics.length > 0 && visibleTopics.every((tp) => openTopics[tp])
 
   function pickForMe() {
@@ -303,7 +305,7 @@ function UserProblemsPage() {
           </Link>
         ) : (
           <button
-            onClick={() => setOpenTopics(allOpen ? {} : Object.fromEntries(topicList.map((tp) => [tp, true])))}
+            onClick={() => setOpenTopics(allOpen ? {} : Object.fromEntries(topics.map((tp) => [tp, true])))}
             className="px-3.5 py-2 rounded-xl border border-neutral-700 text-sm hover:border-blue-400/60"
           >
             {allOpen ? 'Collapse all' : 'Expand all'}

@@ -211,7 +211,9 @@ function AdminProblemsPage() {
     return true
   }), [problems, levelFilter, query])
 
-  const visibleTopics = topicList.filter((topic) => !hasFilter || filtered.some((p) => p.topic === topic))
+  // fixed topics first, then any new topic that came from the problems (e.g. Bulk Add)
+  const topics = useMemo(() => [...topicList, ...new Set(problems.map((p) => p.topic).filter((t) => t && !topicList.includes(t)))], [problems])
+  const visibleTopics = topics.filter((topic) => !hasFilter || filtered.some((p) => p.topic === topic))
   const allOpen = visibleTopics.length > 0 && visibleTopics.every((tp) => openTopics[tp])
 
   function openAddForm(topic) {
@@ -293,7 +295,7 @@ function AdminProblemsPage() {
         <div>
           <h1 className="text-3xl font-bold" style={{ fontFamily: 'var(--font-display)' }}>{t('nav.problemManagement')}</h1>
           <p className="text-sm text-neutral-400 mt-1">
-            Create, edit and organise the problem bank. {problems.length} problems in {topicList.length} topics.
+            Create, edit and organise the problem bank. {problems.length} problems in {topics.length} topics.
           </p>
         </div>
         <button
@@ -309,7 +311,7 @@ function AdminProblemsPage() {
 
       {/* stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-        <StatCard label="Total problems" value={problems.length} hint={`${topicList.length} topics`} barClass="bg-blue-400" total={problems.length} />
+        <StatCard label="Total problems" value={problems.length} hint={`${topics.length} topics`} barClass="bg-blue-400" total={problems.length} />
         {LEVELS.map((l) => (
           <StatCard key={l} label={LEVEL_LABEL[l]} value={count(l)} total={problems.length} barClass={LEVEL_BAR[l]} />
         ))}
@@ -349,7 +351,7 @@ function AdminProblemsPage() {
           </button>
         ) : (
           <button
-            onClick={() => setOpenTopics(allOpen ? {} : Object.fromEntries(topicList.map((tp) => [tp, true])))}
+            onClick={() => setOpenTopics(allOpen ? {} : Object.fromEntries(topics.map((tp) => [tp, true])))}
             className="px-3.5 py-2 rounded-xl border border-neutral-700 text-sm hover:border-blue-400/60"
           >
             {allOpen ? 'Collapse all' : 'Expand all'}
@@ -527,7 +529,7 @@ function AdminProblemsPage() {
                   <div>
                     <label className={labelCls} htmlFor="pf-topic">{t('admin.problems.topic')}</label>
                     <select id="pf-topic" value={formData.topic} onChange={(e) => updateField('topic', e.target.value)} className={inputCls}>
-                      {topicList.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
+                      {topics.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
                     </select>
                   </div>
                   <div>

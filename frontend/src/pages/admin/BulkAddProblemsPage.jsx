@@ -255,7 +255,7 @@ function BulkAddProblemsPage() {
           </div>
         </div>
         <div className="mt-4">
-          <b className="text-xs text-white">topic must be one of</b>
+          <b className="text-xs text-white">topic can be any name. Existing ones:</b>
           <div className="mt-2 flex flex-wrap gap-1.5">{TOPICS.map((t) => <span key={t} className={tag}>{t}</span>)}</div>
         </div>
       </details>

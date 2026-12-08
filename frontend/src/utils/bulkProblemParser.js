@@ -153,8 +153,8 @@ export function toProblemPayload({ table, row }) {
 
   if (!r.title?.trim()) return { error: 'title is required' }
   if (!r.topic?.trim()) return { error: 'topic is required' }
-  const topic = TOPIC_MAP[norm(r.topic)]
-  if (!topic) return { error: `Unknown topic "${r.topic}". Use one of: ${TOPICS.join(' | ')}` }
+  // Any topic is allowed: a known one is matched by name, a new one is used exactly as typed
+  const topic = TOPIC_MAP[norm(r.topic)] || r.topic.trim()
 
   const difficulty = (r.difficulty || '').trim().toUpperCase()
   if (!['EASY', 'MEDIUM', 'HARD'].includes(difficulty)) return { error: 'difficulty must be EASY, MEDIUM or HARD' }
