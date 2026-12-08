@@ -9,4 +9,6 @@ public interface UserService {
     User registerUser(RegisterRequest request);
 
     LoginResponse loginUser(LoginRequest request);
+
+    LoginResponse loginOrRegisterWithGoogle(String email, String name);
 }

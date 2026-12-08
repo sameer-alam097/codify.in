@@ -10,3 +10,11 @@ frontend/dist/
 .DS_Store
 .vscode/
 .idea/
+
+.idea/
+target/
+node_modules/
+dist/
+/package-lock.json
+
+backend/src/main/resources/application-local.properties

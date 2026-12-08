@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -62,6 +63,21 @@ public class UserServiceImpl implements UserService {
 
         String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
 
-        return new LoginResponse(token, user.getRole().name(), user.getName());
+        return new LoginResponse(token, user.getRole().name(), user.getName(), user.getEmail());
+    }
+
+    @Override
+    public LoginResponse loginOrRegisterWithGoogle(String email, String name) {
+        User user = userRepository.findByEmail(email).orElseGet(() -> {
+            // Google-authenticated accounts never log in with a password, so this
+            // hash is just a random placeholder to satisfy the NOT NULL column —
+            // it can never actually be matched against by the normal login flow.
+            String unusablePassword = passwordEncoder.encode(UUID.randomUUID().toString());
+            User newUser = new User(name, email, unusablePassword, Role.USER, LocalDateTime.now());
+            return userRepository.save(newUser);
+        });
+
+        String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+        return new LoginResponse(token, user.getRole().name(), user.getName(), user.getEmail());
     }
 }
