@@ -1,3 +1,4 @@
+import LogoMark from '../components/LogoMark.jsx'
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -5,6 +6,7 @@ import { GoogleLogin } from '@react-oauth/google'
 import { registerUser, googleAuth } from '../services/authService.js'
 import AuthSidePanel from '../components/AuthSidePanel.jsx'
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
+import { IconEye, IconEyeOff } from '../components/Icons.jsx'
 
 function SignupPage() {
   const { t } = useTranslation()
@@ -75,16 +77,14 @@ function SignupPage() {
         <div className="w-full max-w-md">
 
           <div className="flex items-center justify-between mb-6">
-            <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-lime-400 transition">
+            <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-blue-400 transition">
               ← {t('common.backToHome')}
             </Link>
             <LanguageSwitcher />
           </div>
 
           <Link to="/" className="flex lg:hidden items-center justify-center gap-2 text-center font-display font-bold text-lg text-white mb-8">
-            <span className="w-7 h-7 rounded-lg bg-lime-400 text-black flex items-center justify-center text-sm font-mono">
-              {'</>'}
-            </span>
+            <LogoMark className="w-7 h-7" />
             Codify.in
           </Link>
 
@@ -104,7 +104,7 @@ function SignupPage() {
             )}
 
             {successMessage && (
-              <div className="mb-4 px-4 py-2 rounded-lg bg-lime-950 border border-lime-900 text-lime-400 text-sm">
+              <div className="mb-4 px-4 py-2 rounded-lg bg-blue-950 border border-blue-900 text-blue-400 text-sm">
                 {successMessage}
               </div>
             )}
@@ -120,7 +120,7 @@ function SignupPage() {
               required
               className="w-full mb-4 px-4 py-2.5 rounded-lg bg-neutral-900 text-white
                          border border-neutral-800 focus:outline-none
-                         focus:border-lime-400 transition"
+                         focus:border-blue-400 transition"
             />
 
             <label className="block text-sm text-neutral-300 mb-1">
@@ -134,7 +134,7 @@ function SignupPage() {
               required
               className="w-full mb-4 px-4 py-2.5 rounded-lg bg-neutral-900 text-white
                          border border-neutral-800 focus:outline-none
-                         focus:border-lime-400 transition"
+                         focus:border-blue-400 transition"
             />
 
             <div className="grid sm:grid-cols-2 gap-4 mb-6">
@@ -151,14 +151,14 @@ function SignupPage() {
                     required
                     className="w-full px-4 py-2.5 pr-10 rounded-lg bg-neutral-900 text-white
                                border border-neutral-800 focus:outline-none
-                               focus:border-lime-400 transition"
+                               focus:border-blue-400 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white text-sm"
                   >
-                    {showPassword ? '🙈' : '👁️'}
+                    {showPassword ? <IconEyeOff className="w-4 h-4" /> : <IconEye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
@@ -176,14 +176,14 @@ function SignupPage() {
                     required
                     className="w-full px-4 py-2.5 pr-10 rounded-lg bg-neutral-900 text-white
                                border border-neutral-800 focus:outline-none
-                               focus:border-lime-400 transition"
+                               focus:border-blue-400 transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white text-sm"
                   >
-                    {showConfirmPassword ? '🙈' : '👁️'}
+                    {showConfirmPassword ? <IconEyeOff className="w-4 h-4" /> : <IconEye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
@@ -192,8 +192,8 @@ function SignupPage() {
             <button
               type="submit"
               disabled={isSubmitting || Boolean(successMessage)}
-              className="w-full py-2.5 rounded-lg bg-lime-400 text-black font-semibold
-                         hover:bg-lime-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-2.5 rounded-lg bg-blue-400 text-black font-semibold
+                         hover:bg-blue-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {successMessage ? t('auth.redirecting') : isSubmitting ? t('auth.signingUp') : t('common.signUp')}
             </button>
@@ -219,7 +219,7 @@ function SignupPage() {
 
           <p className="text-neutral-500 text-sm mt-6">
             {t('auth.alreadyHaveAccount')}{' '}
-            <Link to="/login" className="text-lime-400 hover:underline">
+            <Link to="/login" className="text-blue-400 hover:underline">
               {t('common.logIn')}
             </Link>
           </p>

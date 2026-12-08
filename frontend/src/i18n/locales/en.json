@@ -37,7 +37,6 @@
     "global": "Global",
     "weekly": "Weekly",
     "languageWise": "Language Wise",
-    "assessments": "Assessments",
     "contests": "Contests",
     "certificates": "Certificates",
     "supportCenter": "Support Center",
@@ -49,7 +48,8 @@
     "adminManagement": "Admin Management",
     "submissions": "Submissions",
     "adminDashboard": "Admin Dashboard",
-    "loggedInAsAdmin": "Logged in as: Admin"
+    "loggedInAsAdmin": "Logged in as: Admin",
+    "rooms": "Rooms"
   },
   "landing": {
     "heroTag": "practice · run · submit",
@@ -272,7 +272,7 @@
       "officialRecord": "OFFICIAL CREDENTIALS RECORD",
       "printRecord": "Print Record",
       "progressLine": "Progress: {{progress}} / {{required}} solved",
-      "subtitle": "Claim, view, and print official verified certificates earned on Codify.in.",
+      "subtitle": "Claim, view, and print official verified certificates earned on Codify.",
       "title": "My Credentials & Achievements",
       "verificationId": "VERIFICATION ID",
       "yourClaimedCredentials": "Your Claimed Credentials ({{count}})",
@@ -293,7 +293,8 @@
           "title": "Codify Centurion",
           "description": "Solve 100 problems to demonstrate mastery in competitive programming."
         }
-      }
+      },
+      "claiming": "Claiming..."
     },
     "contests": {
       "certificateClaimed": "Certificate claimed — check My Certificates",
@@ -306,7 +307,8 @@
       "joining": "Joining...",
       "noActiveContests": "No active contests right now — check back soon.",
       "scoreLine": "Score: {{score}} / {{minScore}} needed · {{solved}}/{{total}} solved",
-      "showProblems": "Show problems ({{count}})"
+      "showProblems": "Show problems ({{count}})",
+      "nameEmailRequired": "Name and email are required."
     },
     "dashboard": {
       "acceptanceRate": "Acceptance Rate",
@@ -386,7 +388,7 @@
       "runningEllipsis": "Running...",
       "runtime": "Runtime",
       "showHint": "Show Hint",
-      "submit": "Submit 🚀",
+      "submit": "Submit",
       "submitConfirmMessage": "Are you sure you want to submit? This will run your code against all test cases and record the result.",
       "submitSolutionQuestion": "Submit solution?",
       "submittingEllipsis": "Submitting...",
@@ -442,7 +444,7 @@
       "answered": "Answered",
       "assessmentRules": "Assessment Rules",
       "backToAssessments": "Back to Assessments",
-      "cantFindSecretKey": "Can't find your secret key? Check your invitation email or contact the assessment host.",
+      "cantFindSecretKey": "Can't find your secret key? Check your invitation email or contact the room host.",
       "confirmIntegrityRequired": "Please confirm you agree to academic integrity before proceeding.",
       "copyJoinLink": "Copy join link",
       "creator": "Creator",
@@ -481,19 +483,19 @@
       "participants": "Participants",
       "problemsCount": "{{count}} problems",
       "proctoringNotice": "Proctoring Notice:",
-      "proctoringNoticeText": "This is a monitored assessment. Tab switching or window focus loss will be logged as violations. After 2 violations, your test will be automatically submitted.",
+      "proctoringNoticeText": "This is a monitored room. Tab switching or window focus loss will be logged as violations. After 2 violations, your test will be automatically submitted.",
       "questionPalette": "Question palette",
       "questions": "Questions",
       "roomNotFound": "Room not found",
-      "rule1": "This assessment has a strict time limit of {{minutes}} minutes. The timer begins the moment you click \"Start\".",
+      "rule1": "This room has a strict time limit of {{minutes}} minutes. The timer begins the moment you click \"Start\".",
       "rule2": "You may navigate between problems freely during the test.",
       "rule3": "Your code will be automatically saved when you switch problems.",
       "rule4": "Proctoring is ENABLED. The browser monitors for tab switches and window focus loss.",
-      "rule5": "You are allowed a maximum of 2 violations. Exceeding this will auto-submit your assessment.",
-      "rule6": "Do NOT close or refresh the browser tab during the assessment.",
+      "rule5": "You are allowed a maximum of 2 violations. Exceeding this will auto-submit your room.",
+      "rule6": "Do NOT close or refresh the browser tab during the room.",
       "rule7": "Ensure you have a stable internet connection before starting.",
-      "rule8": "Submitting is final. You cannot re-enter the assessment after submission.",
-      "rulesAcknowledgeLabel": "I have read and understood the assessment rules and I agree to the academic integrity policy. I will not use unauthorized resources.",
+      "rule8": "Submitting is final. You cannot re-enter the room after submission.",
+      "rulesAcknowledgeLabel": "I have read and understood the room rules and I agree to the academic integrity policy. I will not use unauthorized resources.",
       "score": "Score",
       "secretKey": "secret key",
       "secretKeyFromInvitation": "Secret Key (from invitation email)",
@@ -519,14 +521,18 @@
       "warning3": "No second attempts — plan your time before starting.",
       "warnings": "Warnings",
       "whatToExpect": "What to expect",
-      "duration": "Duration"
+      "duration": "Duration",
+      "roomRules": "Room Rules",
+      "backToRooms": "Back to Rooms",
+      "enterRoomMode": "Enter Room Mode",
+      "startRoomNow": "Start Room Now"
     },
     "rooms": {
       "assessmentsCreatedLabel": "Assessments you created",
       "assessmentsYouCreated": "Assessments You Created ({{count}})",
       "browse": "Browse",
       "createAssessment": "Create Assessment",
-      "description": "Create timed coding rooms, invite participants, and run live assessments.",
+      "description": "Create timed coding rooms, invite participants, and run live rooms.",
       "enterExamMode": "Enter Exam Mode",
       "finding": "Finding...",
       "fullScreenRequiredLabel": "Full Screen Required — locks participants into fullscreen exam mode",
@@ -537,15 +543,15 @@
       "hostToolStart": "Start / End the room anytime",
       "hostToolVisibility": "Public or Private visibility",
       "hostTools": "Host Tools",
-      "howItWorks": "How Assessments Work",
+      "howItWorks": "How Rooms Work",
       "howItWorksStep1": "Create a room — pick language, difficulty, duration, and questions.",
-      "howItWorksStep2": "Share the Assessment ID or join link with participants — Public assessments are also browsable here.",
+      "howItWorksStep2": "Share the Room ID or join link with participants — Public rooms are also browsable here.",
       "howItWorksStep3Prefix": "Each participant's timer starts only when they click",
-      "howItWorksStep4": "Results land on a shareable leaderboard — viewable by anyone with the Assessment ID.",
+      "howItWorksStep4": "Results land on a shareable leaderboard — viewable by anyone with the Room ID.",
       "inviteByEmail": "Invite by email",
       "inviteByEmailNote": "optional — they'll get an email with the join link",
       "join": "Join",
-      "joinWithId": "Join with Assessment ID",
+      "joinWithId": "Join with Room ID",
       "listedPublicly": "Listed for everyone to browse and join.",
       "max": "max",
       "maxParticipants": "Max participants",
@@ -565,7 +571,16 @@
       "selectAtLeastOneQuestion": "Select at least one question for the room",
       "startTime": "Start time",
       "timerDuration": "Timer Duration (min)",
-      "yourActivity": "Your Activity"
+      "yourActivity": "Your Activity",
+      "roomsCreatedLabel": "Rooms you created",
+      "roomsYouCreated": "Rooms You Created ({{count}})",
+      "createRoom": "Create Room",
+      "myRooms": "My Rooms",
+      "noPublicRooms": "No public rooms right now. Create one, or join with an Room ID.",
+      "publicRooms": "Public Rooms",
+      "optional": "optional",
+      "creating": "Creating...",
+      "joining": "Joining..."
     },
     "settings": {
       "changePassword": "Change Password",
@@ -584,6 +599,104 @@
     "submissions": {
       "all": "All",
       "pleaseLoginAgain": "Please log in again to see your submissions."
+    },
+    "roomExam": {
+      "answeredCountFinalizeNote": "{{answered}}/{{total}} answered. This finalizes your attempt — you cannot resume after this.",
+      "answeredMarkedCount": "{{answered}}/{{total}} answered · {{marked}} marked",
+      "roomModePrefix": "Room Mode —",
+      "autoSubmittedTooManyViolations": "Auto-submitted: too many Full Screen violations.",
+      "executionTimedOut": "Execution timed out — the code runner took too long to respond.",
+      "exitedFullScreen": "You exited Full Screen.",
+      "hidePalette": "hide palette",
+      "keepWorking": "Keep working",
+      "loadingExam": "Loading exam...",
+      "markForReview": "Mark for review",
+      "marked": "Marked",
+      "next": "Next",
+      "notAcceptedYet": "Not accepted yet — keep trying",
+      "previous": "Previous",
+      "questionNotLoaded": "Question not loaded yet — try switching to it again.",
+      "questionSolved": "Accepted — this question is solved",
+      "showPalette": "show palette",
+      "somethingWentWrongRunning": "Something went wrong while running the code.",
+      "somethingWentWrongSubmitting": "Something went wrong while submitting.",
+      "submitCode": "Submit Code",
+      "submitted": "Submitted",
+      "terminalTestCase": "Terminal / Test Case",
+      "submitExam": "Submit Room",
+      "submitWholeExamQuestion": "Submit the whole room?",
+      "violationWarningSuffix": "warning {{count}}/2 — one more auto-submits"
+    }
+  },
+  "site": {
+    "nav": {
+      "home": "Home",
+      "practice": "Practice",
+      "leaderboard": "Leaderboard",
+      "learn": "Learn & Grow",
+      "rooms": "Rooms",
+      "certificates": "Certificates",
+      "submissions": "My Submissions",
+      "more": "More",
+      "about": "About Us",
+      "contact": "Contact Us",
+      "support": "Support Center",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "dashboard": "Dashboard",
+      "adminPanel": "Admin",
+      "profile": "Profile",
+      "settings": "Settings"
+    },
+    "desc": {
+      "rooms": "Timed rooms with invite codes",
+      "certificates": "Download what you have earned",
+      "submissions": "Review all your past runs",
+      "about": "Who we are and what we build",
+      "contact": "Get in touch with our team",
+      "support": "Raise and track support tickets",
+      "privacy": "How we handle your data",
+      "terms": "Rules for using the platform"
+    },
+    "footer": {
+      "platform": "Platform",
+      "company": "Company",
+      "legal": "Legal",
+      "tagline": "Practice coding, join contests and earn certificates. Built by Codify.",
+      "rights": "All rights reserved.",
+      "by": "A product of"
+    },
+    "landing": {
+      "languages": "Code in",
+      "exploreTitle": "Everything in one place",
+      "exploreSubtitle": "Jump straight into any part of the platform.",
+      "open": "Open",
+      "cards": {
+        "practice": {
+          "title": "Practice Problems",
+          "desc": "Solve Easy, Medium and Hard problems in a real editor with instant verdicts."
+        },
+        "contests": {
+          "title": "Contests",
+          "desc": "Join timed contests and climb the ranks against other programmers."
+        },
+        "rooms": {
+          "title": "Rooms",
+          "desc": "Enter rooms with an invite code and prove your skills under time limits."
+        },
+        "leaderboard": {
+          "title": "Leaderboard",
+          "desc": "Track your rank globally, weekly and by programming language."
+        },
+        "certificates": {
+          "title": "Certificates",
+          "desc": "Earn and download certificates for the work you complete."
+        },
+        "support": {
+          "title": "Support Center",
+          "desc": "Stuck or found a bug? Raise a ticket and follow the replies."
+        }
+      }
     }
   }
 }

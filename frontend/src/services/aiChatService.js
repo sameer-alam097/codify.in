@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/ai-chat'
+const API_BASE_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:8080/api')}/ai-chat`
 
 export async function sendChatMessage(messages) {
   const email = localStorage.getItem('email') || ''

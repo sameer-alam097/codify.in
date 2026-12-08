@@ -3,10 +3,10 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getActiveContests, getContestProblems, joinContest, getContestStatus, claimContestCertificate, requestContest, getMyContestRequests, deleteMyContestRequest, updateMyContestDates } from '../../services/contestService.js'
 import { getAllProblems } from '../../services/problemService.js'
-import { IconAward } from '../../components/Icons.jsx'
+import { IconAward, IconCalendar, IconCheck, IconCheckCircle, IconClock, IconLock, IconMedal, IconTrash, IconTrophy, IconXCircle } from '../../components/Icons.jsx'
 
 function difficultyColor(level) {
-  if (level === 'EASY') return 'text-lime-400'
+  if (level === 'EASY') return 'text-blue-400'
   if (level === 'MEDIUM') return 'text-yellow-400'
   return 'text-red-400'
 }
@@ -22,8 +22,10 @@ function PhaseBadge({ contest }) {
   const phase = contestPhase(contest)
   const style = phase === 'ENDED' ? 'bg-red-900/30 text-red-400'
     : phase === 'UPCOMING' ? 'bg-yellow-400/10 text-yellow-400'
-    : 'bg-lime-400/10 text-lime-400'
-  const label = phase === 'ENDED' ? '⏹ Ended' : phase === 'UPCOMING' ? '🕒 Upcoming' : '🟢 Live'
+    : 'bg-blue-400/10 text-blue-400'
+  const label = phase === 'ENDED' ? <span className="inline-flex items-center gap-1"><span className="inline-block w-2 h-2 rounded-sm bg-current" /> Ended</span>
+    : phase === 'UPCOMING' ? <span className="inline-flex items-center gap-1"><IconClock className="w-3 h-3" /> Upcoming</span>
+    : <span className="inline-flex items-center gap-1"><span className="inline-block w-2 h-2 rounded-full bg-blue-400" /> Live</span>
   return <span className={`text-[10px] px-2 py-0.5 rounded font-mono ${style}`}>{label}</span>
 }
 
@@ -58,7 +60,7 @@ function StartCountdown({ startsAt, onStart }) {
 
   return (
     <span className="text-base font-mono px-3.5 py-2 rounded-lg bg-yellow-400/10 text-yellow-400">
-      🕒 Starts in {formatCountdown(remaining)}
+      <span className="inline-flex items-center gap-1.5"><IconClock className="w-4 h-4" /> Starts in {formatCountdown(remaining)}</span>
     </span>
   )
 }
@@ -143,7 +145,7 @@ function ContestCard({ contest, email, name }) {
     <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-8">
       <div className="flex items-start justify-between mb-2">
         <h3 className="text-lg font-semibold text-white flex items-center gap-2">
-          <IconAward className="w-4 h-4 text-lime-400" /> {contest.title}
+          <IconAward className="w-4 h-4 text-blue-400" /> {contest.title}
         </h3>
         <div className="flex items-center gap-2">
           <PhaseBadge contest={contest} />
@@ -171,20 +173,20 @@ function ContestCard({ contest, email, name }) {
               placeholder="Full name"
               value={joinDetails.name}
               onChange={(event) => setJoinDetails((prev) => ({ ...prev, name: event.target.value }))}
-              className="w-full mb-2 px-3 py-1.5 text-sm rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+              className="w-full mb-2 px-3 py-1.5 text-sm rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
             <input
               type="email"
               placeholder="Email"
               value={joinDetails.email}
               onChange={(event) => setJoinDetails((prev) => ({ ...prev, email: event.target.value }))}
-              className="w-full mb-2 px-3 py-1.5 text-sm rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+              className="w-full mb-2 px-3 py-1.5 text-sm rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
             <div className="flex gap-2">
               <button
                 type="submit"
                 disabled={isJoining || phase === 'UPCOMING'}
-                className="text-xs font-medium px-4 py-1.5 rounded-lg bg-lime-400 text-black hover:bg-lime-300 transition disabled:opacity-60"
+                className="text-xs font-medium px-4 py-1.5 rounded-lg bg-blue-400 text-black hover:bg-blue-300 transition disabled:opacity-60"
               >
                 {isJoining ? t('user.contests.joining') : 'Confirm & Join'}
               </button>
@@ -202,7 +204,7 @@ function ContestCard({ contest, email, name }) {
         ) : (
           <button
             onClick={() => { setJoinDetails({ name, email }); setShowJoinForm(true) }}
-            className="text-xs font-medium px-4 py-1.5 rounded-lg bg-lime-400 text-black hover:bg-lime-300 transition"
+            className="text-xs font-medium px-4 py-1.5 rounded-lg bg-blue-400 text-black hover:bg-blue-300 transition"
           >
             {t('user.contests.enterContest')}
           </button>
@@ -213,29 +215,29 @@ function ContestCard({ contest, email, name }) {
             <span>{t('user.contests.scoreLine', { score: status.score, minScore: contest.minScore, solved: status.solved, total: status.totalProblems })}</span>
           </div>
           <div className="w-full h-1.5 rounded-full bg-neutral-800 mb-3 overflow-hidden">
-            <div className="h-full bg-lime-400 rounded-full transition-all" style={{ width: `${progressPercent}%` }} />
+            <div className="h-full bg-blue-400 rounded-full transition-all" style={{ width: `${progressPercent}%` }} />
           </div>
 
           {status.certificateClaimed ? (
-            <span className="inline-block text-xs font-medium px-3 py-1.5 rounded-lg bg-lime-400/10 text-lime-400 border border-lime-400/30 mb-3">
-              ✓ {t('user.contests.certificateClaimed')}
+            <span className="inline-block text-xs font-medium px-3 py-1.5 rounded-lg bg-blue-400/10 text-blue-400 border border-blue-400/30 mb-3">
+              <span className="inline-flex items-center gap-1.5"><IconCheck className="w-3.5 h-3.5" /> {t('user.contests.certificateClaimed')}</span>
             </span>
           ) : status.eligibleForCertificate ? (
             <button
               onClick={handleClaim}
               disabled={isClaiming}
-              className="text-xs font-medium px-4 py-1.5 rounded-lg bg-lime-400 text-black hover:bg-lime-300 transition disabled:opacity-60 mb-3"
+              className="text-xs font-medium px-4 py-1.5 rounded-lg bg-blue-400 text-black hover:bg-blue-300 transition disabled:opacity-60 mb-3"
             >
-              {isClaiming ? t('user.contests.claiming') : `🏅 ${t('user.contests.claimCertificate')}`}
+              {isClaiming ? t('user.contests.claiming') : <span className="inline-flex items-center gap-1.5"><IconMedal className="w-3.5 h-3.5" /> {t('user.contests.claimCertificate')}</span>}
             </button>
           ) : status.expired ? (
             <p className="text-xs text-red-400 mb-3">{t('user.contests.contestExpired')}</p>
           ) : (
             <button
               onClick={() => navigate(`/user/contests/${contest.id}/room`)}
-              className="text-xs font-medium px-4 py-1.5 rounded-lg bg-lime-400 text-black hover:bg-lime-300 transition mb-3"
+              className="text-xs font-medium px-4 py-1.5 rounded-lg bg-blue-400 text-black hover:bg-blue-300 transition mb-3"
             >
-              🔒 Enter Contest Room
+              <span className="inline-flex items-center gap-1.5"><IconLock className="w-3.5 h-3.5" /> Enter Contest Room</span>
             </button>
           )}
 
@@ -278,9 +280,11 @@ const emptyRequestForm = {
 
 function RequestStatusBadge({ status }) {
   const style = status === 'REJECTED' ? 'bg-red-900/30 text-red-400'
-    : status === 'APPROVED' ? 'bg-lime-400/10 text-lime-400'
+    : status === 'APPROVED' ? 'bg-blue-400/10 text-blue-400'
     : 'bg-yellow-400/10 text-yellow-400'
-  const label = status === 'REJECTED' ? '❌ Rejected' : status === 'APPROVED' ? '✅ Approved — Live' : '⏳ Pending review'
+  const label = status === 'REJECTED' ? <span className="inline-flex items-center gap-1"><IconXCircle className="w-3 h-3" /> Rejected</span>
+    : status === 'APPROVED' ? <span className="inline-flex items-center gap-1"><IconCheckCircle className="w-3 h-3" /> Approved — Live</span>
+    : <span className="inline-flex items-center gap-1"><IconClock className="w-3 h-3" /> Pending review</span>
   return <span className={`text-[10px] px-2 py-0.5 rounded font-mono ${style}`}>{label}</span>
 }
 
@@ -346,7 +350,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
         onClick={() => setExpanded((prev) => !prev)}
         className="flex items-center justify-between w-full text-left"
       >
-        <span className="font-semibold text-white">🏆 Request a Contest</span>
+        <span className="font-semibold text-white inline-flex items-center gap-1.5"><IconTrophy className="w-4 h-4" /> Request a Contest</span>
         <span className="text-neutral-500 text-sm">{expanded ? '▲ Close' : '▼ Fill the form'}</span>
       </button>
 
@@ -357,7 +361,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
           </p>
 
           {errorMessage && <p className="text-xs text-red-400">{errorMessage}</p>}
-          {successMessage && <p className="text-xs text-lime-400">{successMessage}</p>}
+          {successMessage && <p className="text-xs text-blue-400">{successMessage}</p>}
 
           <div>
             <label className="block text-sm text-neutral-300 mb-1">Contest Title</label>
@@ -365,7 +369,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
               type="text"
               value={formData.title}
               onChange={(event) => updateField('title', event.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+              className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
           </div>
 
@@ -375,7 +379,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
               rows={2}
               value={formData.description}
               onChange={(event) => updateField('description', event.target.value)}
-              className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+              className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
           </div>
 
@@ -386,7 +390,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
                 type="text"
                 value={formData.hostName}
                 onChange={(event) => updateField('hostName', event.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
             </div>
             <div>
@@ -395,7 +399,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
                 type="email"
                 value={formData.hostEmail}
                 onChange={(event) => updateField('hostEmail', event.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
             </div>
             <div>
@@ -404,7 +408,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
                 type="text"
                 value={formData.companyName}
                 onChange={(event) => updateField('companyName', event.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
             </div>
           </div>
@@ -416,7 +420,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
                 type="datetime-local"
                 value={formData.startsAt}
                 onChange={(event) => updateField('startsAt', event.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
             </div>
             <div>
@@ -425,7 +429,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
                 type="datetime-local"
                 value={formData.expiresAt}
                 onChange={(event) => updateField('expiresAt', event.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
             </div>
           </div>
@@ -437,7 +441,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
                 type="number"
                 value={formData.minScore}
                 onChange={(event) => updateField('minScore', Number(event.target.value))}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
             </div>
             <div>
@@ -446,7 +450,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
                 type="text"
                 value={formData.certificateTitle}
                 onChange={(event) => updateField('certificateTitle', event.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
             </div>
           </div>
@@ -474,7 +478,7 @@ function RequestContestForm({ email, name, onSubmitted }) {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="text-sm font-medium px-4 py-2 rounded-lg bg-lime-400 text-black hover:bg-lime-300 transition disabled:opacity-60"
+            className="text-sm font-medium px-4 py-2 rounded-lg bg-blue-400 text-black hover:bg-blue-300 transition disabled:opacity-60"
           >
             {isSubmitting ? 'Submitting…' : 'Submit for Approval'}
           </button>
@@ -565,9 +569,9 @@ function MyRequests({ email, refreshKey, onChanged }) {
                   <button
                     onClick={() => (editingId === r.id ? setEditingId(null) : openEditDates(r))}
                     title="Edit start/expiry dates"
-                    className="text-xs text-neutral-400 hover:text-lime-400"
+                    className="text-xs text-neutral-400 hover:text-blue-400"
                   >
-                    📅 Edit dates
+                    <span className="inline-flex items-center gap-1"><IconCalendar className="w-3.5 h-3.5" /> Edit dates</span>
                   </button>
                 )}
                 {r.status !== 'APPROVED' && (
@@ -577,7 +581,7 @@ function MyRequests({ email, refreshKey, onChanged }) {
                     title="Delete this request"
                     className="text-xs text-red-400 hover:text-red-300 disabled:opacity-50"
                   >
-                    🗑️
+                    <IconTrash className="w-3.5 h-3.5" />
                   </button>
                 )}
               </div>
@@ -591,7 +595,7 @@ function MyRequests({ email, refreshKey, onChanged }) {
                     type="datetime-local"
                     value={editDates.startsAt}
                     onChange={(event) => setEditDates((prev) => ({ ...prev, startsAt: event.target.value }))}
-                    className="w-full px-2 py-1.5 text-sm rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                    className="w-full px-2 py-1.5 text-sm rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
                   />
                 </div>
                 <div>
@@ -600,14 +604,14 @@ function MyRequests({ email, refreshKey, onChanged }) {
                     type="datetime-local"
                     value={editDates.expiresAt}
                     onChange={(event) => setEditDates((prev) => ({ ...prev, expiresAt: event.target.value }))}
-                    className="w-full px-2 py-1.5 text-sm rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                    className="w-full px-2 py-1.5 text-sm rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
                   />
                 </div>
                 <div className="md:col-span-2 flex gap-2">
                   <button
                     onClick={() => handleSaveDates(r.id)}
                     disabled={isSavingDates}
-                    className="text-xs font-medium px-3 py-1.5 rounded-lg bg-lime-400 text-black hover:bg-lime-300 transition disabled:opacity-60"
+                    className="text-xs font-medium px-3 py-1.5 rounded-lg bg-blue-400 text-black hover:bg-blue-300 transition disabled:opacity-60"
                   >
                     {isSavingDates ? 'Saving…' : 'Save'}
                   </button>

@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/certificates'
+const API_BASE_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:8080/api')}/certificates`
 
 export async function getMyCertificates(email) {
   const response = await fetch(`${API_BASE_URL}/user/${encodeURIComponent(email)}`)

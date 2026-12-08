@@ -1,8 +1,10 @@
+import LogoMark from '../components/LogoMark.jsx'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { forgotPassword, resetPassword } from '../services/authService.js'
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
+import { IconEye, IconEyeOff } from '../components/Icons.jsx'
 
 function ForgotPasswordPage() {
   const { t } = useTranslation()
@@ -66,9 +68,7 @@ function ForgotPasswordPage() {
 
         <div className="flex items-center justify-between mb-6">
           <Link to="/" className="flex items-center gap-2 font-bold text-lg text-white">
-            <span className="w-7 h-7 rounded-lg bg-lime-400 text-black flex items-center justify-center text-sm">
-              {'</>'}
-            </span>
+            <LogoMark className="w-7 h-7" />
             Codify.in
           </Link>
           <LanguageSwitcher />
@@ -90,7 +90,7 @@ function ForgotPasswordPage() {
         )}
 
         {successMessage && (
-          <div className="mb-4 px-4 py-2 rounded-lg bg-lime-950 border border-lime-900 text-lime-400 text-sm">
+          <div className="mb-4 px-4 py-2 rounded-lg bg-blue-950 border border-blue-900 text-blue-400 text-sm">
             {successMessage}
           </div>
         )}
@@ -105,14 +105,14 @@ function ForgotPasswordPage() {
               placeholder="you@example.com"
               required
               className="w-full mb-6 px-4 py-2 rounded-lg bg-neutral-800 text-white
-                         border border-neutral-700 focus:outline-none focus:border-lime-400"
+                         border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-2 rounded-lg bg-lime-400 text-black font-semibold
-                         hover:bg-lime-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-2 rounded-lg bg-blue-400 text-black font-semibold
+                         hover:bg-blue-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? t('auth.sendingOtp') : t('auth.sendOtp')}
             </button>
@@ -130,7 +130,7 @@ function ForgotPasswordPage() {
               maxLength={6}
               required
               className="w-full mb-4 px-4 py-2 rounded-lg bg-neutral-800 text-white
-                         border border-neutral-700 focus:outline-none focus:border-lime-400 tracking-widest"
+                         border border-neutral-700 focus:outline-none focus:border-blue-400 tracking-widest"
             />
 
             <label className="block text-sm text-neutral-300 mb-1">{t('auth.newPassword')}</label>
@@ -143,14 +143,14 @@ function ForgotPasswordPage() {
                 required
                 minLength={6}
                 className="w-full px-4 py-2 pr-10 rounded-lg bg-neutral-800 text-white
-                           border border-neutral-700 focus:outline-none focus:border-lime-400"
+                           border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white text-sm"
               >
-                {showPassword ? '🙈' : '👁️'}
+                {showPassword ? <IconEyeOff className="w-4 h-4" /> : <IconEye className="w-4 h-4" />}
               </button>
             </div>
 
@@ -163,14 +163,14 @@ function ForgotPasswordPage() {
               required
               minLength={6}
               className="w-full mb-6 px-4 py-2 rounded-lg bg-neutral-800 text-white
-                         border border-neutral-700 focus:outline-none focus:border-lime-400"
+                         border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-2 rounded-lg bg-lime-400 text-black font-semibold
-                         hover:bg-lime-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-2 rounded-lg bg-blue-400 text-black font-semibold
+                         hover:bg-blue-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? t('auth.resetting') : t('auth.resetPassword')}
             </button>
@@ -187,7 +187,7 @@ function ForgotPasswordPage() {
 
         <p className="text-center text-sm text-neutral-400 mt-6">
           {t('auth.rememberedPassword')}{' '}
-          <Link to="/login" className="text-lime-400 hover:underline">
+          <Link to="/login" className="text-blue-400 hover:underline">
             {t('common.logIn')}
           </Link>
         </p>

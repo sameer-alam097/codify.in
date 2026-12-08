@@ -95,7 +95,7 @@ function UserProgress() {
               </div>
               <div className="w-full bg-neutral-800 rounded-full h-2">
                 <div
-                  className="h-2 rounded-full bg-lime-400"
+                  className="h-2 rounded-full bg-blue-400"
                   style={{ width: `${topic.percent}%` }}
                 />
               </div>

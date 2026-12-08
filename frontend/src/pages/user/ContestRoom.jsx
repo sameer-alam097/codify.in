@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
+import { IconLock, IconCheck, IconX, IconXCircle, IconCheckCircle } from '../../components/Icons.jsx'
 import { useParams, useNavigate } from 'react-router-dom'
 import Editor from '@monaco-editor/react'
 import { getContest, getContestProblems, getContestStatus, reportContestViolation } from '../../services/contestService.js'
@@ -29,7 +30,7 @@ function toPascalCase(title) {
 }
 
 function difficultyColor(level) {
-  if (level === 'EASY') return 'text-lime-400'
+  if (level === 'EASY') return 'text-blue-400'
   if (level === 'MEDIUM') return 'text-yellow-400'
   return 'text-red-400'
 }
@@ -156,7 +157,7 @@ function ContestRoom() {
           navigate('/user/contests')
         }, 2500)
       } else {
-        setViolationWarning(`⚠ You exited fullscreen (warning ${updated.violationCount}/3 — one more and you'll be removed)`)
+        setViolationWarning(`You exited fullscreen (warning ${updated.violationCount}/3 — one more and you'll be removed)`)
         setTimeout(() => setViolationWarning(''), 5000)
       }
     } catch {
@@ -260,7 +261,7 @@ function ContestRoom() {
     <div ref={containerRef} className="h-screen flex flex-col bg-black text-white overflow-hidden">
       <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-800 shrink-0 bg-neutral-950">
         <div className="flex items-center gap-3">
-          <span className="text-xs px-2 py-0.5 rounded bg-red-900/40 text-red-400 font-mono">🔒 PROTECTED CONTEST ROOM</span>
+          <span className="text-xs px-2 py-0.5 rounded bg-red-900/40 text-red-400 font-mono inline-flex items-center gap-1"><IconLock className="w-3 h-3" /> PROTECTED CONTEST ROOM</span>
           <h1 className="text-sm font-semibold text-white truncate max-w-xs">{contest?.title}</h1>
         </div>
         <div className="flex items-center gap-3">
@@ -294,11 +295,11 @@ function ContestRoom() {
               key={p.id}
               onClick={() => switchTo(index)}
               className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center justify-between ${
-                index === currentIndex ? 'bg-lime-400 text-black font-semibold' : 'bg-neutral-900 text-neutral-300 hover:bg-neutral-800'
+                index === currentIndex ? 'bg-blue-400 text-black font-semibold' : 'bg-neutral-900 text-neutral-300 hover:bg-neutral-800'
               }`}
             >
               <span className="truncate">{index + 1}. {p.title}</span>
-              {solvedIds.includes(p.id) && <span className="text-lime-500 ml-1">✓</span>}
+              {solvedIds.includes(p.id) && <IconCheck className="w-3 h-3 text-blue-500 ml-1 inline" />}
             </button>
           ))}
         </div>
@@ -335,7 +336,7 @@ function ContestRoom() {
               <button onClick={handleRun} disabled={isRunning} className="px-4 py-1.5 rounded-lg border border-neutral-700 text-sm disabled:opacity-60">
                 {isRunning ? 'Running…' : 'Run'}
               </button>
-              <button onClick={handleSubmit} disabled={isSubmitting} className="px-4 py-1.5 rounded-lg bg-lime-400 text-black text-sm font-medium disabled:opacity-60">
+              <button onClick={handleSubmit} disabled={isSubmitting} className="px-4 py-1.5 rounded-lg bg-blue-400 text-black text-sm font-medium disabled:opacity-60">
                 {isSubmitting ? 'Submitting…' : 'Submit'}
               </button>
             </div>
@@ -365,15 +366,15 @@ function ContestRoom() {
                       onClick={() => setActiveCase(index)}
                       className={
                         activeCase === index
-                          ? 'px-3 py-1 rounded-lg text-xs bg-lime-400 text-black font-semibold'
+                          ? 'px-3 py-1 rounded-lg text-xs bg-blue-400 text-black font-semibold'
                           : passed
-                            ? 'px-3 py-1 rounded-lg text-xs bg-neutral-900 border border-lime-700 text-lime-400'
+                            ? 'px-3 py-1 rounded-lg text-xs bg-neutral-900 border border-blue-700 text-blue-400'
                             : failed
                               ? 'px-3 py-1 rounded-lg text-xs bg-neutral-900 border border-red-700 text-red-400'
                               : 'px-3 py-1 rounded-lg text-xs bg-neutral-900 border border-neutral-800 text-neutral-400'
                       }
                     >
-                      Case {index + 1} {passed ? '✓' : failed ? '✗' : ''}
+                      Case {index + 1} {passed ? <IconCheck className="w-3 h-3 inline" /> : failed ? <IconX className="w-3 h-3 inline" /> : ''}
                     </button>
                   )
                 })}
@@ -389,8 +390,8 @@ function ContestRoom() {
                 const isCorrect = runResult.status === 'Success' && (runResult.output || '').trim() === expected.trim()
                 return (
                   <div className="bg-neutral-900 border border-neutral-800 rounded-lg p-3 text-sm font-mono">
-                    <p className={`font-semibold mb-2 ${isCorrect ? 'text-lime-400' : 'text-red-400'}`}>
-                      {runResult.status !== 'Success' ? '❌ Failed to run' : isCorrect ? '✅ Correct output' : '❌ Wrong output'}
+                    <p className={`font-semibold mb-2 ${isCorrect ? 'text-blue-400' : 'text-red-400'}`}>
+                      {runResult.status !== 'Success' ? <span className="inline-flex items-center gap-1.5"><IconXCircle className="w-4 h-4" /> Failed to run</span> : isCorrect ? <span className="inline-flex items-center gap-1.5"><IconCheckCircle className="w-4 h-4" /> Correct output</span> : <span className="inline-flex items-center gap-1.5"><IconXCircle className="w-4 h-4" /> Wrong output</span>}
                     </p>
                     {runResult.output && <p className="text-neutral-200 whitespace-pre-wrap">{runResult.output}</p>}
                     {runResult.error && <p className="text-red-400 whitespace-pre-wrap">{runResult.error}</p>}
@@ -400,10 +401,10 @@ function ContestRoom() {
 
               {submitResult && (
                 <div className={`mt-2 rounded-lg p-3 text-sm border ${
-                  submitResult.verdict === 'ACCEPTED' ? 'bg-lime-950 border-lime-900' : 'bg-red-950 border-red-900'
+                  submitResult.verdict === 'ACCEPTED' ? 'bg-blue-950 border-blue-900' : 'bg-red-950 border-red-900'
                 }`}>
-                  <p className={`font-semibold ${submitResult.verdict === 'ACCEPTED' ? 'text-lime-400' : 'text-red-400'}`}>
-                    {submitResult.verdict === 'ACCEPTED' ? '✅ Accepted' : `❌ Failed on case ${submitResult.failedCase}/${submitResult.totalCases}`}
+                  <p className={`font-semibold ${submitResult.verdict === 'ACCEPTED' ? 'text-blue-400' : 'text-red-400'}`}>
+                    {submitResult.verdict === 'ACCEPTED' ? <span className="inline-flex items-center gap-1.5"><IconCheckCircle className="w-4 h-4" /> Accepted</span> : <span className="inline-flex items-center gap-1.5"><IconXCircle className="w-4 h-4" /> {`Failed on case ${submitResult.failedCase}/${submitResult.totalCases}`}</span>}
                   </p>
                 </div>
               )}
@@ -423,7 +424,7 @@ function ContestRoom() {
               <button onClick={() => setShowExitConfirm(false)} className="px-4 py-1.5 rounded-lg bg-neutral-800 text-white text-sm border border-neutral-700">
                 Keep working
               </button>
-              <button onClick={exitRoom} className="px-4 py-1.5 rounded-lg bg-lime-400 text-black text-sm font-medium">
+              <button onClick={exitRoom} className="px-4 py-1.5 rounded-lg bg-blue-400 text-black text-sm font-medium">
                 Exit
               </button>
             </div>

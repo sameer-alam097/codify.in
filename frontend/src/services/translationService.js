@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/translate'
+const API_BASE_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:8080/api')}/translate`
 
 export async function translateText(text, targetLanguage) {
   const response = await fetch(API_BASE_URL, {
@@ -17,7 +17,7 @@ export async function translateText(text, targetLanguage) {
 }
 
 // Translates many strings in a single request instead of one request per
-// string — this is what makes bulk UI-bundle translation (dynamicTranslate.js)
+// string — this is what makes bulk UI-bundle translation (dynamicTranslation.js)
 // fast. Returns an array of translated strings in the same order as `texts`.
 export async function translateTextBatch(texts, targetLanguage) {
   const response = await fetch(`${API_BASE_URL}/batch`, {

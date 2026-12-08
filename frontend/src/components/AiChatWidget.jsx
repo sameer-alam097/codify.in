@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, Fragment } from 'react'
 import { sendChatMessage } from '../services/aiChatService.js'
-import { IconSparkle } from './Icons.jsx'
+import { IconSparkle, IconX, IconSend } from './Icons.jsx'
 
 const GREETING = { role: 'assistant', content: "Hi! I'm your Codify AI assistant. Ask me anything about a problem, an error, or a programming concept." }
 
@@ -138,21 +138,21 @@ function AiChatWidget() {
 
           <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-800 shrink-0">
             <span className="text-sm font-semibold text-white flex items-center gap-2">
-              <IconSparkle className="w-4 h-4 text-lime-400" /> Codify AI
+              <IconSparkle className="w-4 h-4 text-blue-400" /> Codify AI
             </span>
             <div className="flex items-center gap-3">
               <button
                 onClick={handleNewChat}
                 title="Start a new chat"
-                className="text-xs text-neutral-400 hover:text-lime-400 flex items-center gap-1"
+                className="text-xs text-neutral-400 hover:text-blue-400 flex items-center gap-1"
               >
-                ✨ New Chat
+                <IconSparkle className="w-3.5 h-3.5" /> New Chat
               </button>
               <button
                 onClick={() => setIsOpen(false)}
                 className="text-neutral-500 hover:text-white text-sm"
               >
-                ✕
+                <IconX className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -166,7 +166,7 @@ function AiChatWidget() {
                 <div
                   className={
                     message.role === 'user'
-                      ? 'max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-lime-400 text-black text-sm whitespace-pre-wrap'
+                      ? 'max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-blue-400 text-black text-sm whitespace-pre-wrap'
                       : 'max-w-[85%] px-3 py-2 rounded-2xl rounded-bl-sm bg-neutral-800 text-neutral-200 text-sm'
                   }
                 >
@@ -196,14 +196,14 @@ function AiChatWidget() {
               placeholder="Ask a coding doubt..."
               rows={1}
               className="flex-1 resize-none px-3 py-2 rounded-lg bg-neutral-800 text-white text-sm
-                         border border-neutral-700 focus:outline-none focus:border-lime-400 max-h-24"
+                         border border-neutral-700 focus:outline-none focus:border-blue-400 max-h-24"
             />
             <button
               onClick={handleSend}
               disabled={isSending || !inputText.trim()}
-              className="px-3 py-2 rounded-lg bg-lime-400 text-black text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-3 py-2 rounded-lg bg-blue-400 text-black text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              ➤
+              <IconSend className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -212,10 +212,10 @@ function AiChatWidget() {
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         title="AI Chat Assistant"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-lime-400 text-black
-                   shadow-lg hover:bg-lime-300 hover:scale-105 transition flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-blue-400 text-black
+                   shadow-lg hover:bg-blue-300 hover:scale-105 transition flex items-center justify-center"
       >
-        {isOpen ? <span className="text-xl">✕</span> : <IconSparkle className="w-6 h-6" />}
+        {isOpen ? <IconX className="w-6 h-6" /> : <IconSparkle className="w-6 h-6" />}
       </button>
     </>
   )

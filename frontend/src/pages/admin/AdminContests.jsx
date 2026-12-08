@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { IconBuilding, IconCheckCircle, IconClock, IconMail, IconMedal, IconTarget, IconUser, IconX, IconXCircle } from '../../components/Icons.jsx'
 import { getAllProblems } from '../../services/problemService.js'
 import { createContest, getAllContestsAdmin, deleteContest, getPendingContestRequests, approveContestRequest, rejectContestRequest } from '../../services/contestService.js'
 
@@ -14,7 +15,7 @@ const emptyForm = {
 }
 
 function difficultyColor(level) {
-  if (level === 'EASY') return 'text-lime-400'
+  if (level === 'EASY') return 'text-blue-400'
   if (level === 'MEDIUM') return 'text-yellow-400'
   return 'text-red-400'
 }
@@ -161,7 +162,7 @@ function AdminContests() {
         </div>
         <button
           onClick={() => setShowCreateModal(true)}
-          className="px-4 py-2 rounded-lg bg-lime-400 text-black text-sm font-semibold hover:bg-lime-300 transition"
+          className="px-4 py-2 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition"
         >
           + {t('admin.contests.createContest')}
         </button>
@@ -184,26 +185,26 @@ function AdminContests() {
                     <p className="text-white font-medium">{r.title}</p>
                     {r.description && <p className="text-xs text-neutral-400 mt-0.5">{r.description}</p>}
                     <div className="flex items-center gap-3 text-[11px] text-neutral-500 mt-2 flex-wrap">
-                      <span>👤 {r.hostName}</span>
-                      <span>✉️ {r.hostEmail}</span>
-                      {r.companyName && <span>🏢 {r.companyName}</span>}
-                      <span>🎯 Min score {r.minScore}</span>
+                      <span className="inline-flex items-center gap-1.5"><IconUser className="w-3.5 h-3.5 shrink-0" /> {r.hostName}</span>
+                      <span className="inline-flex items-center gap-1.5"><IconMail className="w-3.5 h-3.5 shrink-0" /> {r.hostEmail}</span>
+                      {r.companyName && <span className="inline-flex items-center gap-1.5"><IconBuilding className="w-3.5 h-3.5 shrink-0" /> {r.companyName}</span>}
+                      <span className="inline-flex items-center gap-1.5"><IconTarget className="w-3.5 h-3.5 shrink-0" /> Min score {r.minScore}</span>
                     </div>
                   </div>
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleApprove(r.id)}
                       disabled={actioningId === r.id}
-                      className="text-xs font-medium px-3 py-1.5 rounded-lg bg-lime-400 text-black hover:bg-lime-300 transition disabled:opacity-60"
+                      className="text-xs font-medium px-3 py-1.5 rounded-lg bg-blue-400 text-black hover:bg-blue-300 transition disabled:opacity-60"
                     >
-                      ✅ Accept
+                      <span className="inline-flex items-center gap-1.5"><IconCheckCircle className="w-3.5 h-3.5 shrink-0" /> Accept</span>
                     </button>
                     <button
                       onClick={() => handleReject(r.id)}
                       disabled={actioningId === r.id}
                       className="text-xs font-medium px-3 py-1.5 rounded-lg bg-red-900/40 text-red-400 hover:bg-red-900/60 transition disabled:opacity-60"
                     >
-                      ❌ Reject
+                      <span className="inline-flex items-center gap-1.5"><IconXCircle className="w-3.5 h-3.5 shrink-0" /> Reject</span>
                     </button>
                   </div>
                 </div>
@@ -228,18 +229,18 @@ function AdminContests() {
                 <span className={`text-[10px] px-2 py-0.5 rounded font-mono ${
                   contestStatus(contest) === 'ENDED' ? 'bg-red-900/30 text-red-400'
                     : contestStatus(contest) === 'UPCOMING' ? 'bg-yellow-400/10 text-yellow-400'
-                    : 'bg-lime-400/10 text-lime-400'
+                    : 'bg-blue-400/10 text-blue-400'
                 }`}>
                   {contestStatus(contest) === 'ENDED' ? t('admin.contests.expired')
-                    : contestStatus(contest) === 'UPCOMING' ? '🕒 Upcoming'
-                    : '🟢 Live'}
+                    : contestStatus(contest) === 'UPCOMING' ? <span className="inline-flex items-center gap-1"><IconClock className="w-3 h-3" /> Upcoming</span>
+                    : <span className="inline-flex items-center gap-1"><span className="inline-block w-2 h-2 rounded-full bg-blue-400" /> Live</span>}
                 </span>
               </div>
               {contest.description && <p className="text-xs text-neutral-400 mb-3">{contest.description}</p>}
               <div className="flex items-center gap-3 text-[11px] text-neutral-500 mb-3 flex-wrap">
-                <span>🎯 {t('admin.contests.minScore')} {contest.minScore}</span>
-                <span>🏅 {contest.certificateTitle}</span>
-                {contest.startsAt && <span>🕒 Starts {new Date(contest.startsAt).toLocaleString()}</span>}
+                <span className="inline-flex items-center gap-1.5"><IconTarget className="w-3.5 h-3.5 shrink-0" /> {t('admin.contests.minScore')} {contest.minScore}</span>
+                <span className="inline-flex items-center gap-1.5"><IconMedal className="w-3.5 h-3.5 shrink-0" /> {contest.certificateTitle}</span>
+                {contest.startsAt && <span className="inline-flex items-center gap-1.5"><IconClock className="w-3.5 h-3.5 shrink-0" /> Starts {new Date(contest.startsAt).toLocaleString()}</span>}
                 {contest.expiresAt && <span>⏰ {t('admin.contests.expires')} {new Date(contest.expiresAt).toLocaleString()}</span>}
               </div>
               <button
@@ -255,18 +256,20 @@ function AdminContests() {
 
       {showCreateModal && (
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 px-4 py-8 overflow-y-auto">
-          <div className="w-full max-w-2xl bg-neutral-900 border border-neutral-800 rounded-2xl p-6 my-auto">
+          <div className="w-full max-w-5xl bg-neutral-900 border border-neutral-800 rounded-2xl p-6 my-auto">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-lg">{t('admin.contests.createContest')}</h3>
-              <button onClick={() => setShowCreateModal(false)} className="text-neutral-500 hover:text-white">✕</button>
+              <button onClick={() => setShowCreateModal(false)} className="text-neutral-500 hover:text-white"><IconX className="w-4 h-4" /></button>
             </div>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
+            <div>
             <label className="block text-sm text-neutral-300 mb-1">{t('admin.contests.contestTitle')}</label>
             <input
               value={formData.title}
               onChange={(event) => updateField('title', event.target.value)}
               placeholder="July DSA Sprint"
-              className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+              className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
 
             <label className="block text-sm text-neutral-300 mb-1">{t('admin.problems.description')}</label>
@@ -274,26 +277,26 @@ function AdminContests() {
               value={formData.description}
               onChange={(event) => updateField('description', event.target.value)}
               rows={2}
-              className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400 resize-none"
+              className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400 resize-none"
             />
 
-            <div className="grid grid-cols-2 gap-4 mb-4">
-              <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <div className="flex flex-col justify-end">
                 <label className="block text-sm text-neutral-300 mb-1">Starts <span className="text-neutral-500">({t('admin.contests.optional')} — blank = live immediately)</span></label>
                 <input
                   type="datetime-local"
                   value={formData.startsAt}
                   onChange={(event) => updateField('startsAt', event.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                  className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
                 />
               </div>
-              <div>
+              <div className="flex flex-col justify-end">
                 <label className="block text-sm text-neutral-300 mb-1">{t('admin.contests.expires')} <span className="text-neutral-500">({t('admin.contests.optional')})</span></label>
                 <input
                   type="datetime-local"
                   value={formData.expiresAt}
                   onChange={(event) => updateField('expiresAt', event.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                  className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
                 />
               </div>
             </div>
@@ -304,10 +307,12 @@ function AdminContests() {
                 type="number"
                 value={formData.minScore}
                 onChange={(event) => updateField('minScore', Number(event.target.value))}
-                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
             </div>
 
+            </div>
+            <div>
             <label className="block text-sm text-neutral-300 mb-1">
               {t('admin.contests.certificateTitle')} <span className="text-neutral-500">({t('admin.contests.defaultsToContestTitle')})</span>
             </label>
@@ -315,7 +320,7 @@ function AdminContests() {
               value={formData.certificateTitle}
               onChange={(event) => updateField('certificateTitle', event.target.value)}
               placeholder="Codify July Sprint Achiever"
-              className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+              className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
 
             <label className="block text-sm text-neutral-300 mb-1">
@@ -325,7 +330,7 @@ function AdminContests() {
               value={formData.certificateDescription}
               onChange={(event) => updateField('certificateDescription', event.target.value)}
               rows={2}
-              className="w-full mb-5 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400 resize-none"
+              className="w-full mb-5 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400 resize-none"
             />
 
             <label className="block text-sm text-neutral-300 mb-2">
@@ -342,13 +347,16 @@ function AdminContests() {
                       type="checkbox"
                       checked={selectedProblemIds.includes(problem.id)}
                       onChange={() => toggleProblem(problem.id)}
-                      className="accent-lime-400 w-4 h-4"
+                      className="accent-blue-400 w-4 h-4"
                     />
                     {problem.title} <span className="text-neutral-500">({problem.points} pts)</span>
                   </span>
                   <span className={`text-xs font-medium ${difficultyColor(problem.difficulty)}`}>{problem.difficulty}</span>
                 </label>
               ))}
+            </div>
+
+            </div>
             </div>
 
             <div className="flex justify-end gap-2">
@@ -358,7 +366,7 @@ function AdminContests() {
               <button
                 onClick={handleCreate}
                 disabled={isCreating}
-                className="px-4 py-2 rounded-lg bg-lime-400 text-black text-sm font-semibold hover:bg-lime-300 transition disabled:opacity-60"
+                className="px-4 py-2 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition disabled:opacity-60"
               >
                 {isCreating ? t('admin.contests.creating') : t('admin.contests.createContest')}
               </button>

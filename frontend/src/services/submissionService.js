@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/submissions'
+const API_BASE_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:8080/api')}/submissions`
 
 export async function createSubmission(submissionData) {
   const response = await fetch(API_BASE_URL, {

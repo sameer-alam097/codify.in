@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { getProfile, changePassword } from '../../services/userProfileService.js'
 import { getMySubmissions, getAllSubmissions } from '../../services/submissionService.js'
 import { LANGUAGES } from '../../utils/languages.js'
+import Select from '../../components/Select.jsx'
+import { IconBell, IconCalendar, IconCheck, IconListChecks, IconLock, IconTrophy, IconUser } from '../../components/Icons.jsx'
 
 function computeRank(allSubmissions, myEmail) {
   const scoreByUser = {}
@@ -21,7 +23,36 @@ function computeRank(allSubmissions, myEmail) {
   return position === -1 ? '—' : `#${position + 1}`
 }
 
-function UserSettings() {
+function StatCard({ label, icon, value, delay }) {
+  return (
+    <div
+      className="relative overflow-hidden bg-neutral-900 border border-neutral-800 rounded-2xl p-5 stagger-fade"
+      style={{ animationDelay: `${delay}ms` }}
+    >
+      <div className="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-blue-400/5 blur-xl pointer-events-none" />
+      <div className="flex items-center justify-between mb-2 relative">
+        <p className="text-neutral-400 text-sm">{label}</p>
+        <span className="w-8 h-8 rounded-lg bg-blue-400/10 text-blue-400 flex items-center justify-center shrink-0">
+          {icon}
+        </span>
+      </div>
+      <p className="font-display text-3xl font-bold gradient-text relative">{value}</p>
+    </div>
+  )
+}
+
+function CardTitle({ icon, children }) {
+  return (
+    <h3 className="font-display text-base font-semibold mb-4 flex items-center gap-2">
+      <span className="text-blue-400">{icon}</span> {children}
+    </h3>
+  )
+}
+
+const inputClass =
+  'w-full px-3 py-2.5 rounded-lg bg-neutral-800 text-white text-sm border border-neutral-700 focus:outline-none focus:border-blue-400'
+
+function UserSettingsPage() {
   const { t } = useTranslation()
   const email = localStorage.getItem('email')
 
@@ -112,134 +143,151 @@ function UserSettings() {
 
   const name = profile?.name || localStorage.getItem('name') || 'User'
   const role = profile?.role || localStorage.getItem('role') || 'USER'
+  const memberSince =
+    isLoadingProfile || !profile?.createdAt ? '—' : new Date(profile.createdAt).toLocaleDateString()
 
   return (
     <div>
-      <h2 className="text-lg font-semibold mb-6">{t('nav.settings')}</h2>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl">
+      <div className="mb-7">
+        <h2 className="font-display text-2xl font-bold">
+          <span className="gradient-text">{t('nav.settings')}</span>
+        </h2>
+        <p className="text-neutral-500 text-sm mt-1">
+          {t('user.settings.subtitle', { defaultValue: 'Manage your account, preferences and password.' })}
+        </p>
+      </div>
 
-        {/* Left column: Profile Info + Preferences */}
-        <div className="space-y-6">
+      {/* Row 1: quick stats */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <StatCard
+          label={t('user.dashboard.problemsSolved')}
+          icon={<IconListChecks className="w-4 h-4" />}
+          value={isLoadingProfile ? '...' : problemsSolved}
+          delay={0}
+        />
+        <StatCard
+          label={t('user.dashboard.currentRank')}
+          icon={<IconTrophy className="w-4 h-4" />}
+          value={isLoadingProfile ? '...' : rank}
+          delay={60}
+        />
+        <StatCard
+          label={t('user.profile.memberSince')}
+          icon={<IconCalendar className="w-4 h-4" />}
+          value={memberSince}
+          delay={120}
+        />
+      </div>
 
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
-            <div className="flex items-center gap-4 mb-5">
-              <div className="w-14 h-14 rounded-full bg-lime-400 text-black flex items-center justify-center text-xl font-bold">
-                {name.charAt(0).toUpperCase()}
-              </div>
-              <div>
-                <p className="font-semibold">{name}</p>
-                <p className="text-neutral-500 text-xs">{profile?.email || email}</p>
-              </div>
+      {/* Row 2: account, preferences, password */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <section className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
+          <CardTitle icon={<IconUser className="w-4 h-4" />}>
+            {t('user.settings.account', { defaultValue: 'Account' })}
+          </CardTitle>
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-blue-400 text-black flex items-center justify-center text-xl font-bold shrink-0">
+              {name.charAt(0).toUpperCase()}
             </div>
-
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between border-b border-neutral-800 pb-2">
-                <span className="text-neutral-400">{t('admin.common.role')}</span>
-                <span>{role}</span>
-              </div>
-              <div className="flex justify-between border-b border-neutral-800 pb-2">
-                <span className="text-neutral-400">{t('user.dashboard.problemsSolved')}</span>
-                <span>{isLoadingProfile ? '...' : problemsSolved}</span>
-              </div>
-              <div className="flex justify-between border-b border-neutral-800 pb-2">
-                <span className="text-neutral-400">{t('user.dashboard.currentRank')}</span>
-                <span>{isLoadingProfile ? '...' : rank}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-neutral-400">{t('user.profile.memberSince')}</span>
-                <span>
-                  {isLoadingProfile || !profile?.createdAt
-                    ? '—'
-                    : new Date(profile.createdAt).toLocaleDateString()}
-                </span>
-              </div>
+            <div className="min-w-0">
+              <p className="font-semibold truncate">{name}</p>
+              <p className="text-neutral-500 text-xs truncate">{profile?.email || email}</p>
             </div>
           </div>
+          <div className="mt-5 flex justify-between items-center text-sm border-t border-neutral-800 pt-4">
+            <span className="text-neutral-400">{t('admin.common.role')}</span>
+            <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-400/10 text-blue-400">{role}</span>
+          </div>
+        </section>
 
-          <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-5">
+        <section className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 flex flex-col">
+          <CardTitle icon={<IconBell className="w-4 h-4" />}>
+            {t('user.settings.preferences', { defaultValue: 'Preferences' })}
+          </CardTitle>
 
+          <div className="space-y-5 flex-1">
             <div>
               <label className="block text-sm text-neutral-300 mb-1">{t('user.settings.preferredLanguage')}</label>
-              <select
+              <Select
                 value={language}
                 onChange={(event) => setLanguage(event.target.value)}
-                className="w-full px-3 py-2.5 rounded-lg bg-neutral-800 text-white text-sm
-                           border border-neutral-700 focus:outline-none focus:border-lime-400"
+                className={inputClass}
               >
                 {LANGUAGES.map((lang) => <option key={lang}>{lang}</option>)}
-              </select>
+              </Select>
             </div>
 
             <div className="flex items-center justify-between">
               <span className="text-sm text-neutral-300">{t('user.settings.emailNotifications')}</span>
               <button
+                type="button"
+                role="switch"
+                aria-checked={emailNotifications}
+                aria-label={t('user.settings.emailNotifications')}
                 onClick={() => setEmailNotifications(!emailNotifications)}
                 className={`w-10 h-5 rounded-full flex items-center px-0.5 transition ${
-                  emailNotifications ? 'bg-lime-400 justify-end' : 'bg-neutral-800 justify-start'
+                  emailNotifications ? 'bg-blue-400 justify-end' : 'bg-neutral-800 justify-start'
                 }`}
               >
                 <div className={`w-4 h-4 rounded-full ${emailNotifications ? 'bg-black' : 'bg-neutral-600'}`} />
               </button>
             </div>
-
-            <button
-              onClick={handleSavePreferences}
-              className="w-full px-4 py-2 rounded-lg bg-lime-400 text-black text-sm font-medium"
-            >
-              {prefsSaved ? `${t('user.settings.saved')} ✓` : t('user.settings.savePreferences')}
-            </button>
           </div>
-        </div>
 
-        {/* Right column: Change Password */}
+          <button
+            type="button"
+            onClick={handleSavePreferences}
+            className="mt-5 w-full px-4 py-2 rounded-lg bg-blue-400 text-black text-sm font-medium"
+          >
+            {prefsSaved ? <span className="inline-flex items-center gap-1.5">{t('user.settings.saved')} <IconCheck className="w-3.5 h-3.5" /></span> : t('user.settings.savePreferences')}
+          </button>
+        </section>
+
         <form
           onSubmit={handleChangePassword}
-          className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 space-y-4 h-fit"
+          className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 flex flex-col gap-3"
         >
-          <h3 className="text-sm font-semibold text-neutral-200">{t('user.settings.changePassword')}</h3>
+          <CardTitle icon={<IconLock className="w-4 h-4" />}>{t('user.settings.changePassword')}</CardTitle>
 
-          {passwordError && (
-            <p className="text-red-400 text-xs">{passwordError}</p>
-          )}
-          {passwordMessage && (
-            <p className="text-lime-400 text-xs">{passwordMessage}</p>
-          )}
+          {passwordError && <p className="text-red-400 text-xs">{passwordError}</p>}
+          {passwordMessage && <p className="text-blue-400 text-xs">{passwordMessage}</p>}
 
           <input
             type="password"
             value={oldPassword}
             onChange={(event) => setOldPassword(event.target.value)}
             placeholder={t('user.settings.currentPassword')}
+            autoComplete="current-password"
             required
-            className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white text-sm
-                       border border-neutral-700 focus:outline-none focus:border-lime-400"
+            className={inputClass}
           />
           <input
             type="password"
             value={newPassword}
             onChange={(event) => setNewPassword(event.target.value)}
             placeholder={t('user.settings.newPasswordPlaceholder')}
+            autoComplete="new-password"
             required
             minLength={6}
-            className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white text-sm
-                       border border-neutral-700 focus:outline-none focus:border-lime-400"
+            className={inputClass}
           />
           <input
             type="password"
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
             placeholder={t('user.settings.confirmNewPasswordPlaceholder')}
+            autoComplete="new-password"
             required
             minLength={6}
-            className="w-full px-3 py-2 rounded-lg bg-neutral-800 text-white text-sm
-                       border border-neutral-700 focus:outline-none focus:border-lime-400"
+            className={inputClass}
           />
 
           <button
             type="submit"
             disabled={isChangingPassword}
-            className="w-full px-4 py-2 rounded-lg bg-neutral-800 text-white text-sm border border-neutral-700 disabled:opacity-60"
+            className="mt-2 w-full px-4 py-2 rounded-lg bg-neutral-800 text-white text-sm border border-neutral-700 disabled:opacity-60"
           >
             {isChangingPassword ? t('user.settings.changingEllipsis') : t('user.settings.changePassword')}
           </button>
@@ -250,4 +298,4 @@ function UserSettings() {
   )
 }
 
-export default UserSettings
+export default UserSettingsPage

@@ -16,9 +16,13 @@ import AdminAdmins from './pages/admin/AdminAdmins.jsx'
 import AdminSubmissions from './pages/admin/AdminSubmissions.jsx'
 import AdminLeaderboard from './pages/admin/AdminLeaderboard.jsx'
 import AdminContests from './pages/admin/AdminContests.jsx'
+import BulkAddProblemsPage from './pages/admin/BulkAddProblemsPage.jsx'
+import AdminPageControlPage from './pages/admin/AdminPageControlPage.jsx'
+import AdminAvatarsPage from './pages/admin/AdminAvatarsPage.jsx'
 import AdminSupport from './pages/admin/AdminSupport.jsx'
 
 import UserLayout from './layouts/UserLayout.jsx'
+import FullScreenLayout from './layouts/FullScreenLayout.jsx'
 
 import UserDashboard from './pages/user/UserDashboard.jsx'
 import UserProblems from './pages/user/UserProblems.jsx'
@@ -63,11 +67,14 @@ function App() {
         }>
           <Route index element={<AdminHome />} />
           <Route path="problems" element={<AdminProblems />} />
+          <Route path="bulk-add" element={<BulkAddProblemsPage />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="admins" element={<AdminAdmins />} />
           <Route path="submissions" element={<AdminSubmissions />} />
           <Route path="leaderboard" element={<AdminLeaderboard />} />
           <Route path="contests" element={<AdminContests />} />
+          <Route path="page-control" element={<AdminPageControlPage />} />
+          <Route path="avatars" element={<AdminAvatarsPage />} />
           <Route path="support" element={<AdminSupport />} />
         </Route>
 
@@ -89,30 +96,33 @@ function App() {
           <Route path="settings" element={<UserSettings />} />
         </Route>
 
-        {/* Standalone workspace — no sidebar/header, full screen for solving a problem */}
-        <Route path="/user/problems/:id" element={
-          <ProtectedRoute allowedRole="USER">
-            <UserProblemDetail />
-          </ProtectedRoute>
-        } />
+        {/* Full-screen workspaces: no sidebar/header */}
+        <Route element={<FullScreenLayout />}>
+          <Route path="/user/problems/:id" element={
+            <ProtectedRoute allowedRole="USER">
+              <UserProblemDetail />
+            </ProtectedRoute>
+          } />
 
-        <Route path="/user/rooms/:roomId/exam" element={
-          <ProtectedRoute allowedRole="USER">
-            <ExamRoom />
-          </ProtectedRoute>
-        } />
+          <Route path="/user/rooms/:roomId/exam" element={
+            <ProtectedRoute allowedRole="USER">
+              <ExamRoom />
+            </ProtectedRoute>
+          } />
 
-        <Route path="/user/contests/:contestId/room" element={
-          <ProtectedRoute allowedRole="USER">
-            <ContestRoom />
-          </ProtectedRoute>
-        } />
+          <Route path="/user/contests/:contestId/room" element={
+            <ProtectedRoute allowedRole="USER">
+              <ContestRoom />
+            </ProtectedRoute>
+          } />
 
-        <Route path="/leaderboard/:roomId" element={
-          <ProtectedRoute allowedRole="USER">
-            <RoomLeaderboard />
-          </ProtectedRoute>
-        } />
+
+          <Route path="/leaderboard/:roomId" element={
+            <ProtectedRoute allowedRole="USER">
+              <RoomLeaderboard />
+            </ProtectedRoute>
+          } />
+        </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
 

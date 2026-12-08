@@ -8,6 +8,11 @@ function ThemeToggle() {
     const nowLight = !isLight
     setIsLight(nowLight)
 
+    // Turn off every CSS transition for this one switch so the whole page
+    // changes theme at the same instant (no element lags behind the others).
+    const root = document.documentElement
+    root.classList.add('theme-switching')
+
     if (nowLight) {
       document.body.classList.add('light-mode')
       localStorage.setItem('theme', 'light')
@@ -15,6 +20,11 @@ function ThemeToggle() {
       document.body.classList.remove('light-mode')
       localStorage.setItem('theme', 'dark')
     }
+
+    // Force a reflow so the new colours paint with transitions disabled,
+    // then re-enable transitions on the next frames.
+    void root.offsetHeight
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')))
   }
 
   return (

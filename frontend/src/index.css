@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme tokens (Codify palette: neutral black/white + lime accent) */
+:root {
+  --bg: #0d0d0d;
+  --surface: #171717;
+  --surface-2: #262626;
+  --foreground: #ffffff;
+  --muted: #a3a3a3;
+  --border: rgba(255, 255, 255, 0.08);
+  --font-display: "Space Grotesk", sans-serif;
+  --cat-lime: #60a5fa;
+}
+body.light-mode {
+  --bg: #ffffff;
+  --surface: #f3f3f3;
+  --surface-2: #e5e5e5;
+  --foreground: #111111;
+  --muted: #575757;
+  --border: #dcdcdc;
+  /* Light-mode brand green — neon lime is unreadable on white */
+  --accent-lm: #60a5fa;        /* blue-400: fills, borders */
+  --accent-lm-dark: #3b82f6;   /* hover fill */
+  --accent-lm-text: #3b82f6;   /* blue-500: text/icons (400 is hard to read on white) */
+  --cat-lime: #60a5fa;
+}
+
 body {
   margin: 0;
   background-color: #0d0d0d;
@@ -53,6 +78,15 @@ h1, h2, h3, h4 {
   scrollbar-width: thin;
 }
 
+/* Theme switch: no transitions at all for the instant the theme flips, so every
+   element changes colour together (ThemeToggle adds/removes this class). */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+  animation-play-state: running !important;
+}
+
 /* ================= PREMIUM POLISH LAYER ================= */
 /* Applies site-wide so every page benefits without per-page rewrites */
 
@@ -94,14 +128,15 @@ body.light-mode button.rounded-2xl.border:hover, body.light-mode a.rounded-2xl.b
 
 /* Crisp, on-brand focus ring instead of the browser default */
 :focus-visible {
-  outline: 2px solid #a3e635;
+  outline: 2px solid #60a5fa;
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 /* Lime text-selection to match the brand instead of default blue */
+body.light-mode :focus-visible { outline-color: var(--accent-lm); }
 ::selection {
-  background-color: #a3e635;
+  background-color: #60a5fa;
   color: #0a0a0a;
 }
 
@@ -111,7 +146,7 @@ body.light-mode button.rounded-2xl.border:hover, body.light-mode a.rounded-2xl.b
   to { opacity: 1; transform: translateY(0); }
 }
 main {
-  animation: codify-fade-in 0.28s ease both;
+  animation: codify-fade-in 0.28s ease backwards; /* transform na bache, warna modal (fixed) main ke andar atak jata hai */
 }
 
 /* Staggered entrance for dashboard stat cards — each card fades up slightly
@@ -122,9 +157,13 @@ main {
 
 /* Reusable premium gradient-text utility for hero/brand headings */
 .gradient-text {
-  background: linear-gradient(90deg, #a3e635 0%, #65a30d 100%);
+  background: linear-gradient(90deg, #60a5fa 0%, #60a5fa 100%);
   -webkit-background-clip: text;
   background-clip: text;
+  color: transparent;
+}
+body.light-mode .gradient-text {
+  background-image: linear-gradient(90deg, #60a5fa 0%, #60a5fa 100%);
   color: transparent;
 }
 
@@ -214,29 +253,29 @@ body.light-mode .text-neutral-600 {
   color: #8a8a8a !important;
 }
 
-body.light-mode .bg-lime-950 {
-  background-color: #eaffd6 !important;
+body.light-mode .bg-blue-950 {
+  background-color: #eff6ff !important;
 }
 
-body.light-mode .bg-lime-900 {
-  background-color: #dcf7bf !important;
+body.light-mode .bg-blue-900 {
+  background-color: #dbeafe !important;
 }
 
-body.light-mode .border-lime-900 {
-  border-color: #b9e896 !important;
+body.light-mode .border-blue-900 {
+  border-color: #bfdbfe !important;
 }
 
 /* Podium / highlighted rank-1 cards on leaderboards */
-body.light-mode .bg-lime-400\/10 {
-  background-color: #eaffd6 !important;
+body.light-mode .bg-blue-400\/10 {
+  background-color: #eff6ff !important;
 }
 
-body.light-mode .border-lime-400\/40 {
-  border-color: #a3d977 !important;
+body.light-mode .border-blue-400\/40 {
+  border-color: rgba(96, 165, 250, 0.7) !important;
 }
 
-body.light-mode .bg-lime-400\/20 {
-  background-color: #d7f7ab !important;
+body.light-mode .bg-blue-400\/20 {
+  background-color: #cfe3fd !important;
 }
 
 body.light-mode .bg-red-950 {
@@ -249,7 +288,7 @@ body.light-mode .border-red-900 {
 
 /* Sidebar hover — lime instead of dark/gray in light mode */
 body.light-mode aside .hover\:bg-neutral-900:hover {
-  background-color: #eaffd6 !important;
+  background-color: #eff6ff !important;
   color: #1a1a1a !important;
 }
 
@@ -280,13 +319,67 @@ body.light-mode .bg-black\/70 {
   background-color: rgba(255, 255, 255, 0.85) !important;
 }
 
+/* Modal overlays (fixed full-screen) must stay a light dim (no blur) in
+   light mode, not the 85% white wash meant for the sticky landing header. */
+body.light-mode .fixed.inset-0.bg-black\/70,
+body.light-mode .fixed.inset-0.bg-black\/80 {
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ===== Light mode: neon lime -> softer green (fills blue-400 #60a5fa, text blue-500 #1d4ed8) everywhere =====
+   Neon lime (blue-300/400, #c6ff00 style) vanishes on white, so every lime /
+   accent utility is remapped to the same green the navbar "Orbit"/".in" uses. */
+body.light-mode .text-blue-300,
+body.light-mode .text-blue-400,
+body.light-mode .text-blue-500,
+body.light-mode .text-accent,
+body.light-mode .hover\:text-blue-400:hover,
+body.light-mode .dark\:text-accent { color: var(--accent-lm-text) !important; }
+
+body.light-mode .bg-blue-300,
+body.light-mode .bg-blue-400,
+body.light-mode .bg-accent,
+body.light-mode .group:hover .group-hover\:bg-blue-400 { background-color: var(--accent-lm) !important; }
+body.light-mode .hover\:bg-blue-300:hover,
+body.light-mode .hover\:bg-blue-400:hover { background-color: var(--accent-lm-dark) !important; }
+
+body.light-mode .border-blue-400,
+body.light-mode .border-blue-500,
+body.light-mode .focus\:border-blue-400:focus,
+body.light-mode .hover\:border-blue-400:hover,
+body.light-mode .border-accent { border-color: var(--accent-lm) !important; }
+
+body.light-mode .ring-blue-400 { --tw-ring-color: var(--accent-lm) !important; }
+body.light-mode .accent-blue-400 { accent-color: var(--accent-lm) !important; }
+body.light-mode .from-blue-300 { --tw-gradient-from: #93c5fd var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+body.light-mode .from-blue-400 { --tw-gradient-from: var(--accent-lm) var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+body.light-mode .from-accent { --tw-gradient-from: var(--accent-lm) var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+
+/* translucent tints (blue-400/10 etc. -> green tint instead of neon wash) */
+body.light-mode .bg-blue-400\/5,
+body.light-mode .bg-accent\/5 { background-color: rgba(96, 165, 250, 0.14) !important; }
+body.light-mode .bg-blue-400\/15,
+body.light-mode .bg-accent\/10,
+body.light-mode .bg-accent\/15 { background-color: rgba(96, 165, 250, 0.3) !important; }
+body.light-mode .from-blue-400\/10 { --tw-gradient-from: rgba(96, 165, 250, 0.25) var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+body.light-mode .border-blue-400\/30,
+body.light-mode .border-blue-400\/50,
+body.light-mode .border-blue-400\/60,
+body.light-mode .border-accent\/25,
+body.light-mode .border-accent\/30,
+body.light-mode .border-accent\/40,
+body.light-mode .hover\:border-accent\/40:hover,
+body.light-mode .hover\:border-accent\/50:hover { border-color: rgba(96, 165, 250, 0.7) !important; }
+
 /* Landing-page code mockup: readable syntax colours on light backgrounds */
 body.light-mode .code-mockup .text-amber-300 {
   color: #b45309 !important;
 }
 
-body.light-mode .code-mockup .text-lime-400 {
-  color: #4d7c0f !important;
+body.light-mode .code-mockup .text-blue-400 {
+  color: #3b82f6 !important;
 }
 
 /* Light-mode hover states. The overrides above only cover the resting classes,
@@ -294,12 +387,12 @@ body.light-mode .code-mockup .text-lime-400 {
    (dark background + dark text, e.g. in the language dropdown). */
 body.light-mode .hover\:bg-neutral-900:hover,
 body.light-mode .hover\:bg-neutral-800:hover {
-  background-color: #eaffd6 !important;
+  background-color: #eff6ff !important;
 }
 
 body.light-mode .hover\:bg-neutral-800\/50:hover,
 body.light-mode .hover\:bg-neutral-800\/30:hover {
-  background-color: rgba(163, 217, 119, 0.18) !important;
+  background-color: rgba(96, 165, 250, 0.18) !important;
 }
 
 body.light-mode .hover\:bg-neutral-700:hover {
@@ -314,3 +407,56 @@ body.light-mode .hover\:border-neutral-500:hover,
 body.light-mode .hover\:border-neutral-600:hover {
   border-color: #8a8a8a !important;
 }
+
+body.light-mode .hover\:bg-neutral-950:hover {
+  background-color: #eff6ff !important;
+}
+
+/* Opacity wale neutral classes (bg-neutral-700/50 jaise) upar ke overrides se
+   match nahi hote, isliye light mode mein dark grey dikhte the */
+body.light-mode .bg-neutral-700\/50 { background-color: #e5e5e5 !important; }
+body.light-mode .bg-neutral-800\/40,
+body.light-mode .bg-neutral-800\/50,
+body.light-mode .bg-neutral-950\/50 { background-color: rgba(0, 0, 0, 0.05) !important; }
+body.light-mode .bg-neutral-950\/85 { background-color: rgba(255, 255, 255, 0.9) !important; }
+body.light-mode .divide-neutral-800 > * { border-color: #e0e0e0 !important; }
+
+/* Blue-White theme */
+body.light-mode,
+body.light-mode .bg-black { background-color: #f6f8fc !important; }
+body.light-mode [class~="bg-blue-300"],
+body.light-mode [class~="bg-blue-400"],
+body.light-mode [class~="bg-blue-500"],
+body.light-mode [class~="bg-blue-400"] *,
+body.light-mode [class~="bg-blue-500"] * { color: #ffffff !important; }
+
+/* ================= DARK MODE: accent = blue (no green) =================
+   `accent` utilities come from tailwind.config.js and may still be lime/green,
+   so force them to blue whenever the app is NOT in light mode. */
+body:not(.light-mode) .text-accent,
+body:not(.light-mode) .dark\:text-accent { color: #60a5fa !important; }
+body:not(.light-mode) .bg-accent { background-color: #60a5fa !important; }
+body:not(.light-mode) .border-accent { border-color: #60a5fa !important; }
+body:not(.light-mode) .bg-accent\/5  { background-color: rgba(96, 165, 250, 0.05) !important; }
+body:not(.light-mode) .bg-accent\/10 { background-color: rgba(96, 165, 250, 0.10) !important; }
+body:not(.light-mode) .bg-accent\/15 { background-color: rgba(96, 165, 250, 0.15) !important; }
+body:not(.light-mode) .border-accent\/25 { border-color: rgba(96, 165, 250, 0.25) !important; }
+body:not(.light-mode) .border-accent\/30 { border-color: rgba(96, 165, 250, 0.30) !important; }
+body:not(.light-mode) .border-accent\/40,
+body:not(.light-mode) .hover\:border-accent\/40:hover { border-color: rgba(96, 165, 250, 0.40) !important; }
+body:not(.light-mode) .hover\:border-accent\/50:hover { border-color: rgba(96, 165, 250, 0.50) !important; }
+body:not(.light-mode) .from-accent { --tw-gradient-from: #60a5fa var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+body:not(.light-mode) [class*="from-accent/"] { --tw-gradient-from: rgba(96, 165, 250, 0.2) var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+
+/* ===== Safety net: any accent gradient/shadow/ring variant stays blue (never lime) ===== */
+body.light-mode [class*="from-accent/"] { --tw-gradient-from: rgba(96, 165, 250, 0.14) var(--tw-gradient-from-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+body.light-mode [class*="via-accent"] { --tw-gradient-stops: var(--tw-gradient-from), rgba(96, 165, 250, 0.2), var(--tw-gradient-to) !important; }
+body.light-mode [class*="to-accent"] { --tw-gradient-to: rgba(96, 165, 250, 0.2) var(--tw-gradient-to-position) !important; }
+body.light-mode [class*="bg-accent/"] { background-color: rgba(96, 165, 250, 0.25) !important; }
+body.light-mode [class*="shadow-accent"], body:not(.light-mode) [class*="shadow-accent"] { --tw-shadow-color: rgba(96, 165, 250, 0.35) !important; }
+body.light-mode [class*="ring-accent"], body:not(.light-mode) [class*="ring-accent"] { --tw-ring-color: #60a5fa !important; }
+body.light-mode [class*="text-accent/"], body:not(.light-mode) [class*="text-accent/"] { color: #60a5fa !important; }
+body.light-mode [class*="border-accent/"], body:not(.light-mode) [class*="border-accent/"] { border-color: rgba(96, 165, 250, 0.5) !important; }
+body.light-mode .hover\:bg-accent:hover, body:not(.light-mode) .hover\:bg-accent:hover { background-color: #3b82f6 !important; }
+body.light-mode .hover\:text-accent:hover, body:not(.light-mode) .hover\:text-accent:hover { color: #3b82f6 !important; }
+::selection { background: rgba(96, 165, 250, 0.35); }

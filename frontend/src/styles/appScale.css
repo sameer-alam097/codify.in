@@ -1,0 +1,10 @@
+/* Bigger text for the logged-in pages (admin + user dashboards).
+   One number controls everything: 112.5% = 18px base instead of 16px.
+   Smaller: 106.25%   |   Bigger: 118.75% or 125% */
+html.app-scale { font-size: 112.5%; }
+
+/* Keep the top navbar exactly the same size as on the Home page.
+   The scale above is only for page content, so cancel it for the navbar
+   (1 / 1.125 = 0.8889). If you change the number above, change this too:
+   zoom = 1 / (html font-size / 100). */
+html.app-scale .site-navbar { zoom: 0.8889; }

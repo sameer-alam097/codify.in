@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/users'
+const API_BASE_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:8080/api')}/users`
 
 export async function getProfile(email) {
   const response = await fetch(`${API_BASE_URL}/profile/${encodeURIComponent(email)}`)

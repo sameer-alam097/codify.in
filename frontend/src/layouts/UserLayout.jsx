@@ -1,36 +1,26 @@
 import { useState, useEffect } from 'react'
-import { useNavigate, useLocation, NavLink, Outlet } from 'react-router-dom'
+import { useLocation, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import ThemeToggle from '../components/ThemeToggle.jsx'
-import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
+import SiteNavbar from '../components/SiteNavbar.jsx'
+import SidebarAccountCard from '../components/SidebarAccountCard.jsx'
+import useAppScale from '../hooks/useAppScale.js'
 import AiChatWidget from '../components/AiChatWidget.jsx'
-import { IconHome, IconFolder, IconFileText, IconTrophy, IconAward, IconFlag, IconUser, IconSettings, IconBell, IconLogOut, IconHeadset } from '../components/Icons.jsx'
+import PageGuard from '../components/PageGuard.jsx'
+import usePageSettings from '../hooks/usePageSettings.js'
+import { pageKeyForPath } from '../utils/pageRegistry.js'
+import { IconHome, IconFolder, IconFileText, IconTrophy, IconAward, IconFlag, IconUser, IconSettings, IconHeadset } from '../components/Icons.jsx'
 
 function UserLayout() {
+  useAppScale()
   const { t } = useTranslation()
-  const navigate = useNavigate()
   const location = useLocation()
-  const [searchText, setSearchText] = useState('')
+  const { isOff } = usePageSettings()
 
-  function handleLogout() {
-    localStorage.removeItem('token')
-    localStorage.removeItem('role')
-    localStorage.removeItem('name')
-    localStorage.removeItem('email')
-    navigate('/login')
-  }
-
-  function handleSearchKeyDown(event) {
-    if (event.key === 'Enter' && searchText.trim() !== '') {
-      navigate(`/user/problems?search=${encodeURIComponent(searchText.trim())}`)
-    }
-  }
-
-  function handleSearchClick() {
-    if (searchText.trim() !== '') {
-      navigate(`/user/problems?search=${encodeURIComponent(searchText.trim())}`)
-    }
-  }
+  // Small "SOON" tag next to pages the admin has switched off
+  const soon = (path) =>
+    isOff(pageKeyForPath(path)) ? (
+      <span className="ml-auto rounded-full bg-yellow-400/15 px-2 py-0.5 font-mono text-[9px] font-semibold text-yellow-400">SOON</span>
+    ) : null
 
   const sidebarItems = [
     { label: t('nav.dashboard'), icon: <IconHome />, path: '/user' },
@@ -67,7 +57,7 @@ function UserLayout() {
         { label: t('nav.languageWise'), path: '/user/leaderboard?scope=language' },
       ],
     },
-    { label: t('nav.assessments'), icon: <IconFlag />, path: '/user/rooms' },
+    { label: t('nav.rooms'), icon: <IconFlag />, path: '/user/rooms' },
     { label: t('nav.contests'), icon: <IconTrophy />, path: '/user/contests' },
     { label: t('nav.certificates'), icon: <IconAward />, path: '/user/certificates' },
     { label: t('nav.supportCenter'), icon: <IconHeadset />, path: '/user/support' },
@@ -98,60 +88,13 @@ function UserLayout() {
   return (
     <div className="h-screen bg-black text-white flex flex-col overflow-hidden">
 
-      <header className="flex items-center justify-between px-5 py-3 border-b border-neutral-800 shrink-0 bg-black">
-        <button
-          onClick={() => navigate('/user')}
-          className="flex items-center gap-2.5 font-bold text-lg"
-        >
-          <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-lime-300 to-lime-600 text-black flex items-center justify-center text-sm">
-            {'</>'}
-          </span>
-          <span>Codify<span className="gradient-text">.in</span></span>
-        </button>
-
-        <div className="hidden sm:flex items-center w-72">
-          <input
-            type="text"
-            value={searchText}
-            onChange={(event) => setSearchText(event.target.value)}
-            onKeyDown={handleSearchKeyDown}
-            placeholder={t('common.searchProblems')}
-            className="w-full px-4 py-1.5 rounded-l-lg bg-neutral-900 text-sm text-white
-                       border border-neutral-800 border-r-0 focus:outline-none focus:border-lime-400"
-          />
-          <button
-            onClick={handleSearchClick}
-            className="px-4 py-1.5 rounded-r-lg bg-lime-400 text-black text-sm font-medium hover:bg-lime-300 transition"
-          >
-            {t('common.search')}
-          </button>
-        </div>
-
-        <div className="flex items-center gap-4 text-sm text-neutral-300">
-          <ThemeToggle />
-          <LanguageSwitcher />
-          <button className="hover:text-white flex items-center gap-1.5" title={t('nav.notifications')}>
-            <IconBell />
-          </button>
-          <button
-            onClick={() => navigate('/user/profile')}
-            className="hover:text-white flex items-center gap-1.5"
-          >
-            <IconUser /> {t('common.profile')}
-          </button>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-900 text-red-400 hover:bg-red-950 transition"
-          >
-            <IconLogOut /> {t('common.logout')}
-          </button>
-        </div>
-      </header>
+      {/* Same top nav as the public site, so it never disappears */}
+      <SiteNavbar />
 
       <div className="flex flex-1 overflow-hidden">
 
-        <aside className="w-64 border-r border-neutral-800 p-4 shrink-0 h-full overflow-y-auto bg-black">
-          <nav className="space-y-1">
+        <aside className="w-[14rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col shrink-0 h-full overflow-y-auto bg-black">
+          <nav className="flex-1 space-y-1">
             {sidebarItems.map((item) => {
               const hasChildren = Boolean(item.children)
               const isOpen = openMenu === item.path
@@ -163,12 +106,12 @@ function UserLayout() {
                       onClick={() => toggleMenu(item.path)}
                       className={
                         location.pathname.startsWith(item.path)
-                          ? 'w-full flex items-center justify-between px-4 py-2 rounded-lg text-sm bg-lime-400 text-black font-semibold'
-                          : 'w-full flex items-center justify-between px-4 py-2 rounded-lg text-sm text-neutral-300 hover:bg-neutral-900 hover:text-white'
+                          ? 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm whitespace-nowrap bg-blue-400 text-black font-semibold'
+                          : 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm whitespace-nowrap text-neutral-300 hover:bg-surface-2 hover:text-white'
                       }
                     >
                       <span className="flex items-center gap-2.5">{item.icon} {item.label}</span>
-                      <span className="text-xs">{isOpen ? '▾' : '▸'}</span>
+                      {soon(item.path)}
                     </button>
                   ) : (
                     <NavLink
@@ -176,11 +119,12 @@ function UserLayout() {
                       end={item.path === '/user'}
                       className={({ isActive }) =>
                         isActive
-                          ? 'flex items-center gap-2.5 px-4 py-2 rounded-lg text-sm bg-lime-400 text-black font-semibold'
-                          : 'flex items-center gap-2.5 px-4 py-2 rounded-lg text-sm text-neutral-300 hover:bg-neutral-900 hover:text-white'
+                          ? 'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm whitespace-nowrap bg-blue-400 text-black font-semibold'
+                          : 'flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm whitespace-nowrap text-neutral-300 hover:bg-surface-2 hover:text-white'
                       }
                     >
                       {item.icon} {item.label}
+                      {soon(item.path)}
                     </NavLink>
                   )}
 
@@ -192,7 +136,7 @@ function UserLayout() {
                           to={child.path}
                           className={({ isActive }) =>
                             isActive && location.search === (child.path.split('?')[1] ? `?${child.path.split('?')[1]}` : '')
-                              ? 'block px-3 py-1.5 rounded-lg text-xs text-lime-400 font-medium'
+                              ? 'block px-3 py-1.5 rounded-lg text-xs text-blue-400 font-medium'
                               : 'block px-3 py-1.5 rounded-lg text-xs text-neutral-500 hover:text-white'
                           }
                         >
@@ -205,10 +149,14 @@ function UserLayout() {
               )
             })}
           </nav>
+
+          <SidebarAccountCard label={t('nav.userAccount', 'User Account')} />
         </aside>
 
-        <main className="flex-1 p-5 overflow-y-auto">
-          <Outlet />
+        <main className="flex-1 px-10 py-5 overflow-y-auto">
+          <PageGuard>
+            <Outlet />
+          </PageGuard>
         </main>
 
       </div>

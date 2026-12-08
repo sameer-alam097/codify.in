@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/contests'
+const API_BASE_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:8080/api')}/contests`
 
 async function handle(response) {
   const data = await response.json()

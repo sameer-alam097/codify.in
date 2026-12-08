@@ -1,0 +1,79 @@
+/* Home page animations + hero editor card (Codify) */
+#lp-pbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#60a5fa,#60a5fa);z-index:100;box-shadow:0 0 12px #60a5fa}
+.drop{animation:drop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+.hrise{animation:rise .85s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.blob{animation:blob 9s ease-in-out infinite alternate}
+@keyframes blob{to{transform:translate(70px,50px) scale(1.25)}}
+.mock{width:94.5%;margin-inline:auto;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.rv.rv{opacity:0;transform:translateY(28px);transition:opacity .75s ease var(--d,0ms),transform .75s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.rv.rv.pop{transform:scale(.7) translateY(10px)}
+.rv.rv.in{opacity:1;transform:none}
+.chip:hover{transform:translateY(-3px)}
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(96,165,250,.12),transparent 60%)}
+.spot:hover::before{opacity:1}
+body.light-mode .spot::before{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.18),transparent 60%)}
+.ico,.emo{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.group:hover .ico{transform:rotate(-8deg) scale(1.15)}
+.spot:hover .emo{transform:translateY(-4px) scale(1.15) rotate(6deg)}
+.arr{transition:transform .25s ease}
+.group:hover .arr{transform:translateX(6px)}
+.soon{background:linear-gradient(110deg,transparent 30%,rgba(96,165,250,.28) 50%,transparent 70%) 0 0/250% 100%;animation:shimmer 2.6s linear infinite}
+@keyframes shimmer{to{background-position:-250% 0}}
+.stepn{position:relative}
+.stepn::after{content:"";position:absolute;inset:-1px;border-radius:9999px;border:2px solid #60a5fa;opacity:0}
+.in .stepn::after{animation:ping 1.4s ease-out .5s 2}
+@keyframes ping{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.ctabox{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 70px -12px rgba(96,165,250,.4);border-color:rgba(96,165,250,.55)}}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(110deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-70%}100%{left:130%}}
+
+/* Hero editor card */
+.co-ed{background:#171717;color:#e2e8f0;border-radius:18px;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px -30px rgba(0,0,0,.55);overflow:hidden;font-family:"JetBrains Mono",ui-monospace,monospace;zoom:.945;transition:transform .15s,background-color .3s,border-color .3s,color .3s}
+.co-eh{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.co-dot{width:10px;height:10px;border-radius:50%;background:#ff5f57}.co-dot:nth-child(2){background:#febc2e}.co-dot:nth-child(3){background:#60a5fa}
+.co-tabs{display:flex;gap:4px;margin-left:12px}
+.co-tabs button{background:none;border:0;color:#94a3b8;font:500 12px "JetBrains Mono",ui-monospace,monospace;padding:5px 10px;border-radius:8px;cursor:pointer}
+.co-tabs button[aria-pressed=true]{background:rgba(255,255,255,.1);color:#fff}
+.co-pt{padding:12px 16px 0;font:600 13px Inter,sans-serif;color:#cbd5e1}.co-pt small{color:#94a3b8;font-weight:400}
+.co-pre{margin:0;padding:12px 16px 16px;font:13px/1.65 "JetBrains Mono",ui-monospace,monospace;height:352px;overflow:hidden;white-space:pre;background:none;color:inherit}
+.co-pre code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:inherit;background:none;color:inherit}
+.co-k{color:#c084fc}.co-f{color:#60a5fa}.co-n{color:#fbbf24}.co-c{color:#64748b}
+.co-caret{display:inline-block;width:7px;height:15px;margin-left:1px;background:#60a5fa;vertical-align:-2px;animation:co-blink 1s steps(2) infinite}
+@keyframes co-blink{50%{opacity:0}}
+.co-run{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.co-run button{background:#60a5fa;color:#000;border:0;border-radius:8px;font:700 12px Inter,sans-serif;padding:7px 14px;cursor:pointer}
+.co-rs{font:12px "JetBrains Mono",ui-monospace,monospace;color:#94a3b8}
+.co-cases{display:flex;gap:8px;margin-left:auto}
+.co-cs{font:500 11px "JetBrains Mono",ui-monospace,monospace;padding:4px 9px;border-radius:7px;background:rgba(255,255,255,.07);color:#94a3b8;transition:.3s}
+.co-cs.ok{background:rgba(96,165,250,.16);color:#60a5fa}
+.co-verdict{padding:0 16px;height:0;overflow:hidden;font:600 13px Inter,sans-serif;color:#60a5fa;transition:height .35s,padding .35s}
+.co-verdict.on{height:42px;padding:10px 16px}
+.co-ic{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:2px}
+body.light-mode .co-ed{background:#f3f3f3;color:#1e293b;border-color:rgba(10,10,10,.12);box-shadow:0 30px 60px -32px rgba(0,0,0,.25)}
+body.light-mode .co-eh{border-bottom-color:rgba(10,10,10,.08)}
+body.light-mode .co-tabs button{color:#5f6368}
+body.light-mode .co-tabs button[aria-pressed=true]{background:rgba(10,10,10,.08);color:#0a0a0a}
+body.light-mode .co-pt{color:#1f2937}body.light-mode .co-pt small{color:#6b7280}
+body.light-mode .co-k{color:#7c3aed}body.light-mode .co-f{color:#60a5fa}body.light-mode .co-n{color:#b45309}body.light-mode .co-c{color:#6b7280}
+body.light-mode .co-caret{background:#60a5fa}
+body.light-mode .co-run{border-top-color:rgba(10,10,10,.08)}
+body.light-mode .co-rs{color:#5f6368}
+body.light-mode .co-cs{background:rgba(10,10,10,.06);color:#5f6368}
+body.light-mode .co-cs.ok{background:rgba(59,130,246,.22);color:#3b82f6}
+body.light-mode .co-verdict{color:#3b82f6}
+
+@media (prefers-reduced-motion:reduce){.hrise,.drop,.blob,.mock,.soon,.ctabox,.shine,.shine::after,.in .stepn::after,.co-caret{animation:none!important}.rv.rv,.spot::before,.ico,.emo,.arr{transition:none!important}.rv.rv{opacity:1;transform:none}.hrise{opacity:1;transform:none}}
+
+/* No hover-lift on links/cards here: scrolling under a still cursor made them jump up/down (vibration) */
+.lp-root a:hover, .lp-root a.rounded-2xl.border:hover, footer a:hover { transform: none !important; }
+
+/* Light mode: neon -> navbar green */
+body.light-mode #lp-pbar{background:linear-gradient(90deg,#93c5fd,#60a5fa);box-shadow:0 0 10px rgba(96,165,250,.5)}
+body.light-mode .stepn::after{border-color:#60a5fa}
+body.light-mode .co-run button{background:#60a5fa;color:#000}

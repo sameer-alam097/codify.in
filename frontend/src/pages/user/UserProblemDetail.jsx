@@ -1,3 +1,4 @@
+import { IconCheck, IconCheckCircle, IconLightbulb, IconTrophy, IconX, IconXCircle } from '../../components/Icons.jsx'
 import { useEffect, useRef, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -10,9 +11,10 @@ import { LANGUAGES, getStarterCode, getMonacoLanguage } from '../../utils/langua
 import Editor from '@monaco-editor/react'
 import { useTheme } from '../../hooks/useTheme.js'
 import ThemeToggle from '../../components/ThemeToggle.jsx'
+import Select from '../../components/Select.jsx'
 
 function difficultyColor(level) {
-  if (level === 'EASY') return 'text-lime-400'
+  if (level === 'EASY') return 'text-blue-400'
   if (level === 'MEDIUM') return 'text-yellow-400'
   return 'text-red-400'
 }
@@ -38,7 +40,7 @@ function toPascalCase(title) {
   return pascal || 'Main'
 }
 
-function UserProblemDetail() {
+function UserProblemDetailPage() {
   const { t } = useTranslation()
   const { id } = useParams()
   const navigate = useNavigate()
@@ -258,7 +260,7 @@ function UserProblemDetail() {
 
   if (isLoading) {
     return (
-      <div className="h-screen bg-black text-white flex items-center justify-center">
+      <div className="h-full bg-black text-white flex items-center justify-center">
         <p className="text-neutral-400 text-sm">{t('user.problemDetail.loadingProblem')}</p>
       </div>
     )
@@ -266,7 +268,7 @@ function UserProblemDetail() {
 
   if (errorMessage) {
     return (
-      <div className="h-screen bg-black text-white flex items-center justify-center">
+      <div className="h-full bg-black text-white flex items-center justify-center">
         <p className="text-red-400 text-sm">{errorMessage}</p>
       </div>
     )
@@ -274,9 +276,9 @@ function UserProblemDetail() {
 
   if (!problem) {
     return (
-      <div className="h-screen bg-black text-white flex flex-col items-center justify-center gap-3">
+      <div className="h-full bg-black text-white flex flex-col items-center justify-center gap-3">
         <p className="text-neutral-400 text-sm">{t('user.problemDetail.problemNotFound')}</p>
-        <Link to="/user/problems" className="text-lime-400 text-sm">← {t('user.problemDetail.backToProblems')}</Link>
+        <Link to="/user/problems" className="text-blue-400 text-sm">← {t('user.problemDetail.backToProblems')}</Link>
       </div>
     )
   }
@@ -284,7 +286,7 @@ function UserProblemDetail() {
   const testCases = parseTestCases(problem.testCases)
 
   return (
-    <div className="h-screen bg-black text-white flex flex-col overflow-hidden">
+    <div className="h-full bg-black text-white flex flex-col overflow-hidden">
 
       {/* Top bar — replaces sidebar/header while solving a problem */}
       <div className="flex items-center justify-between px-5 py-3 border-b border-neutral-800 shrink-0">
@@ -322,7 +324,7 @@ function UserProblemDetail() {
               onClick={() => setActiveTab(tab.key)}
               className={
                 activeTab === tab.key
-                  ? 'pb-3 text-sm font-semibold text-lime-400 border-b-2 border-lime-400'
+                  ? 'pb-3 text-sm font-semibold text-blue-400 border-b-2 border-blue-400'
                   : 'pb-3 text-sm text-neutral-500'
               }
             >
@@ -342,14 +344,14 @@ function UserProblemDetail() {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <select
+                <Select
                   value={translateLang}
                   onChange={(event) => handleTranslateDescription(event.target.value)}
                   disabled={isTranslating}
                   className="text-xs bg-neutral-900 border border-neutral-800 rounded-lg px-2 py-1.5 text-neutral-300
-                             focus:outline-none focus:border-lime-400 disabled:opacity-50"
+                             focus:outline-none focus:border-blue-400 disabled:opacity-50"
                 >
-                  <option value="">🌐 Translate</option>
+                  <option value="">Translate</option>
                   <option value="hi">हिन्दी</option>
                   <option value="bn">বাংলা</option>
                   <option value="ta">தமிழ்</option>
@@ -358,14 +360,14 @@ function UserProblemDetail() {
                   <option value="gu">ગુજરાતી</option>
                   <option value="kn">ಕನ್ನಡ</option>
                   <option value="es">Español</option>
-                </select>
+                </Select>
                 {problem.hint && (
                 <button
                   onClick={() => setShowHint(!showHint)}
-                  className="shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border border-lime-400/40
-                             text-lime-400 hover:bg-lime-400/10 transition"
+                  className="shrink-0 text-xs font-medium px-3 py-1.5 rounded-lg border border-blue-400/40
+                             text-blue-400 hover:bg-blue-400/10 transition"
                 >
-                  💡 {showHint ? t('user.problemDetail.hideHint') : t('user.problemDetail.showHint')}
+                  <IconLightbulb className="w-3.5 h-3.5 inline-block align-[-2px]" /> {showHint ? t('user.problemDetail.hideHint') : t('user.problemDetail.showHint')}
                 </button>
                 )}
               </div>
@@ -412,15 +414,15 @@ function UserProblemDetail() {
             )}
 
             {problem.hint && showHint && (
-              <div className="bg-neutral-900 border border-lime-400/30 rounded-xl p-4 mb-4">
-                <p className="text-sm font-semibold text-lime-400 mb-1">💡 {t('admin.problems.hint')}</p>
+              <div className="bg-neutral-900 border border-blue-400/30 rounded-xl p-4 mb-4">
+                <p className="text-sm font-semibold text-blue-400 mb-1"><IconLightbulb className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('admin.problems.hint')}</p>
                 <p className="text-sm text-neutral-400 whitespace-pre-wrap">{problem.hint}</p>
               </div>
             )}
 
             <div className="flex items-center justify-between text-xs text-neutral-500 mt-6 pt-4 border-t border-neutral-800">
               <span>⏱ {t('user.problemDetail.timeLimit')}: {problem.timeLimitSeconds || 1}s</span>
-              <span>🏆 {t('admin.problems.points')}: {problem.points || 0}</span>
+              <span><IconTrophy className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('admin.problems.points')}: {problem.points || 0}</span>
             </div>
           </div>
         )}
@@ -443,7 +445,7 @@ function UserProblemDetail() {
                   key={submission.id}
                   className="flex items-center justify-between bg-neutral-900 border border-neutral-800 rounded-lg px-3 py-2 text-sm"
                 >
-                  <span className={submission.verdict === 'ACCEPTED' ? 'text-lime-400' : 'text-red-400'}>
+                  <span className={submission.verdict === 'ACCEPTED' ? 'text-blue-400' : 'text-red-400'}>
                     {formatVerdict(submission.verdict)}
                   </span>
                   <span className="text-neutral-500 text-xs">{submission.language}</span>
@@ -461,13 +463,13 @@ function UserProblemDetail() {
       <div className="w-full sm:w-1/2 flex flex-col">
 
         <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-800">
-          <select
+          <Select
             value={language}
             onChange={(event) => handleLanguageChange(event.target.value)}
             className="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-sm border border-neutral-800"
           >
             {LANGUAGES.map((lang) => <option key={lang}>{lang}</option>)}
-          </select>
+          </Select>
 
           <div className="flex items-center gap-2">
             <button
@@ -480,7 +482,7 @@ function UserProblemDetail() {
             <button
               onClick={() => setShowSubmitConfirm(true)}
               disabled={isRunning || isSubmitting}
-              className="px-4 py-1.5 rounded-lg bg-lime-400 text-black text-sm font-medium disabled:opacity-60"
+              className="px-4 py-1.5 rounded-lg bg-blue-400 text-black text-sm font-medium disabled:opacity-60"
             >
               {isSubmitting ? t('user.problemDetail.submittingEllipsis') : t('user.problemDetail.submit')}
             </button>
@@ -530,15 +532,15 @@ function UserProblemDetail() {
                       onClick={() => handleCaseChange(index)}
                       className={
                         activeCase === index
-                          ? 'px-3 py-1 rounded-lg text-xs bg-lime-400 text-black font-semibold'
+                          ? 'px-3 py-1 rounded-lg text-xs bg-blue-400 text-black font-semibold'
                           : passed
-                            ? 'px-3 py-1 rounded-lg text-xs bg-neutral-900 border border-lime-700 text-lime-400'
+                            ? 'px-3 py-1 rounded-lg text-xs bg-neutral-900 border border-blue-700 text-blue-400'
                             : failed
                               ? 'px-3 py-1 rounded-lg text-xs bg-neutral-900 border border-red-700 text-red-400'
                               : 'px-3 py-1 rounded-lg text-xs bg-neutral-900 border border-neutral-800 text-neutral-400'
                       }
                     >
-                      {t('user.problemDetail.caseNumber', { number: index + 1 })} {passed ? '✓' : failed ? '✗' : ''}
+                      {t('user.problemDetail.caseNumber', { number: index + 1 })} {passed ? <IconCheck className="w-3 h-3 inline-block align-[-1px]" /> : failed ? <IconX className="w-3 h-3 inline-block align-[-1px]" /> : ''}
                     </button>
                   )
                 })
@@ -579,14 +581,14 @@ function UserProblemDetail() {
                   <p className={`text-sm font-semibold mb-2 ${
                     runResult.status === 'Success' &&
                     (runResult.output || '').trim() === testCases[activeCase].output.trim()
-                      ? 'text-lime-400'
+                      ? 'text-blue-400'
                       : 'text-red-400'
                   }`}>
                     {runResult.status !== 'Success'
-                      ? `❌ ${t('user.problemDetail.failedToRun')}`
+                      ? <><IconXCircle className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.problemDetail.failedToRun')}</>
                       : (runResult.output || '').trim() === testCases[activeCase].output.trim()
-                        ? `✅ ${t('user.problemDetail.correctOutput')}`
-                        : `❌ ${t('user.problemDetail.wrongOutput')}`}
+                        ? <><IconCheckCircle className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.problemDetail.correctOutput')}</>
+                        : <><IconXCircle className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.problemDetail.wrongOutput')}</>}
                   </p>
                 )}
 
@@ -616,15 +618,15 @@ function UserProblemDetail() {
           {submitResult && (
             <div className={`mt-3 rounded-lg p-3 text-sm border ${
               submitResult.verdict === 'ACCEPTED'
-                ? 'bg-lime-950 border-lime-900'
+                ? 'bg-blue-950 border-blue-900'
                 : 'bg-red-950 border-red-900'
             }`}>
               <p className={`font-semibold ${
-                submitResult.verdict === 'ACCEPTED' ? 'text-lime-400' : 'text-red-400'
+                submitResult.verdict === 'ACCEPTED' ? 'text-blue-400' : 'text-red-400'
               }`}>
                 {submitResult.verdict === 'ACCEPTED'
-                  ? `✅ ${t('user.problemDetail.acceptedAllPassed', { count: submitResult.totalCases })}`
-                  : `❌ ${t('user.problemDetail.failedCaseDidNotPass', { number: submitResult.failedCase })}`}
+                  ? <><IconCheckCircle className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.problemDetail.acceptedAllPassed', { count: submitResult.totalCases })}</>
+                  : <><IconXCircle className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.problemDetail.failedCaseDidNotPass', { number: submitResult.failedCase })}</>}
               </p>
 
               {(submitResult.maxTimeSeconds > 0 || submitResult.maxMemoryMb > 0) && (
@@ -681,7 +683,7 @@ function UserProblemDetail() {
               </button>
               <button
                 onClick={handleSubmit}
-                className="px-4 py-1.5 rounded-lg bg-lime-400 text-black text-sm font-medium"
+                className="px-4 py-1.5 rounded-lg bg-blue-400 text-black text-sm font-medium"
               >
                 {t('user.problemDetail.yesSubmit')}
               </button>
@@ -693,4 +695,4 @@ function UserProblemDetail() {
   )
 }
 
-export default UserProblemDetail
+export default UserProblemDetailPage

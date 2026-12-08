@@ -2,16 +2,16 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { getRoomInfo, joinRoom, enterExam, startRoom, endRoom, deleteRoom, getRoomParticipants, exportRoomResults, getRoomLeaderboard, requiresVerification, verifyInvite } from '../../services/roomService.js'
-import { IconFlag } from '../../components/Icons.jsx'
+import { IconAlert, IconBarChart, IconCheck, IconClipboard, IconClock, IconFlag, IconKey, IconLink, IconLock, IconMaximize, IconRepeat, IconSave, IconSparkle, IconTrophy, IconWrench } from '../../components/Icons.jsx'
 import { useTheme } from '../../hooks/useTheme.js'
 
 function difficultyColor(level) {
-  if (level === 'EASY') return 'text-lime-400'
+  if (level === 'EASY') return 'text-blue-400'
   if (level === 'MEDIUM') return 'text-yellow-400'
   return 'text-red-400'
 }
 
-function RoomLobby() {
+function RoomLobbyPage() {
   const { t } = useTranslation()
   const { roomId } = useParams()
   const navigate = useNavigate()
@@ -42,6 +42,15 @@ function RoomLobby() {
   const [rulesAcknowledged, setRulesAcknowledged] = useState(false)
 
   const isHost = room && room.creatorEmail === email
+
+  useEffect(() => {
+    if (!showExamWarning) return undefined
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [showExamWarning])
 
   useEffect(() => {
     async function fetchData() {
@@ -239,7 +248,7 @@ function RoomLobby() {
     return (
       <div>
         <p className="text-red-400 text-sm mb-4">{errorMessage || t('user.roomLobby.roomNotFound')}</p>
-        <Link to="/user/rooms" className="text-lime-400 text-sm hover:underline">← {t('user.roomLobby.backToAssessments')}</Link>
+        <Link to="/user/rooms" className="text-blue-400 text-sm hover:underline">← {t('user.roomLobby.backToRooms')}</Link>
       </div>
     )
   }
@@ -257,7 +266,7 @@ function RoomLobby() {
         <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
           <h3 className="font-semibold text-white mb-1">{t('user.roomLobby.verifyYourIdentity')}</h3>
           <p className="text-xs text-neutral-500 mb-5">
-            {t('user.roomLobby.verifyInstructionsPrefix')} <span className="text-lime-400">{t('user.roomLobby.secretKey')}</span> {t('user.roomLobby.verifyInstructionsSuffix')}
+            {t('user.roomLobby.verifyInstructionsPrefix')} <span className="text-blue-400">{t('user.roomLobby.secretKey')}</span> {t('user.roomLobby.verifyInstructionsSuffix')}
           </p>
 
           {verifyError && (
@@ -268,22 +277,22 @@ function RoomLobby() {
           <input
             value={verifyForm.name}
             onChange={(event) => setVerifyForm((prev) => ({ ...prev, name: event.target.value }))}
-            className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+            className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
           />
 
           <label className="block text-[11px] uppercase tracking-wide text-neutral-500 mb-1">{t('user.roomLobby.emailFromInvitation')}</label>
           <input
             value={verifyForm.email}
             onChange={(event) => setVerifyForm((prev) => ({ ...prev, email: event.target.value }))}
-            className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400"
+            className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400"
           />
 
-          <label className="block text-[11px] uppercase tracking-wide text-neutral-500 mb-1">🔑 {t('user.roomLobby.secretKeyFromInvitation')}</label>
+          <label className="block text-[11px] uppercase tracking-wide text-neutral-500 mb-1"><IconKey className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.secretKeyFromInvitation')}</label>
           <input
             value={verifyForm.secretKey}
             onChange={(event) => setVerifyForm((prev) => ({ ...prev, secretKey: event.target.value.toUpperCase() }))}
             placeholder="e.g. 4NHVFQ"
-            className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-lime-400 font-mono tracking-widest"
+            className="w-full mb-4 px-3 py-2 rounded-lg bg-neutral-800 text-white border border-neutral-700 focus:outline-none focus:border-blue-400 font-mono tracking-widest"
           />
 
           <label className="flex items-start gap-2 mb-5 text-xs text-neutral-400 cursor-pointer">
@@ -291,17 +300,17 @@ function RoomLobby() {
               type="checkbox"
               checked={verifyForm.confirmed}
               onChange={(event) => setVerifyForm((prev) => ({ ...prev, confirmed: event.target.checked }))}
-              className="accent-lime-400 w-4 h-4 mt-0.5"
+              className="accent-blue-400 w-4 h-4 mt-0.5"
             />
-            I confirm that I am the intended recipient of this assessment invitation and will participate with academic integrity.
+            I confirm that I am the intended recipient of this room invitation and will participate with academic integrity.
           </label>
 
           <button
             onClick={handleVerify}
             disabled={isVerifying}
-            className="w-full py-2.5 rounded-lg bg-lime-400 text-black text-sm font-semibold hover:bg-lime-300 transition disabled:opacity-60"
+            className="w-full py-2.5 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition disabled:opacity-60"
           >
-            {isVerifying ? t('user.roomLobby.verifyingEllipsis') : `🔒 ${t('user.roomLobby.verifyAndProceed')} →`}
+            {isVerifying ? t('user.roomLobby.verifyingEllipsis') : <><IconLock className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.verifyAndProceed')} →</>}
           </button>
 
           <p className="text-[11px] text-neutral-600 text-center mt-4">
@@ -314,115 +323,224 @@ function RoomLobby() {
 
   const alreadyAttempted = participant?.submittedAt
 
+  const isClosed = room.status === 'COMPLETED' || room.status === 'EXPIRED'
+  const ruleKeys = [
+    'rule1', 'rule2', 'rule3',
+    ...(room.fullScreenRequired ? ['rule4', 'rule5'] : []),
+    'rule6', 'rule7', 'rule8',
+  ]
+
   return (
     <div>
-      <Link to="/user/rooms" className="text-xs text-neutral-500 hover:text-white mb-4 inline-block">← {t('user.roomLobby.backToAssessments')}</Link>
+      <Link to="/user/rooms" className="text-xs text-neutral-500 hover:text-white mb-4 inline-block">← {t('user.roomLobby.backToRooms')}</Link>
 
-      <div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2">
-            <div className="flex items-start justify-between mb-2 flex-wrap gap-2">
-              <h1 className="text-2xl font-bold flex items-center gap-2">
-                <IconFlag className="w-5 h-5 text-lime-400" /> {room.name}
-              </h1>
-              <div className="flex items-center gap-2">
-                <span className={`text-xs px-2 py-1 rounded font-mono ${
-                  room.type === 'PRIVATE' ? 'bg-neutral-800 text-neutral-400' : 'bg-lime-400/10 text-lime-400'
-                }`}>
-                  {room.type}
-                </span>
-                <span className="text-xs px-2 py-1 rounded font-mono bg-neutral-800 text-neutral-300">
-                  {room.status}
-                </span>
-              </div>
-            </div>
-            {room.description && <p className="text-neutral-400 text-sm mb-4">{room.description}</p>}
+      <div className="flex items-start justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-2xl font-bold flex items-center gap-2">
+            <IconFlag className="w-5 h-5 text-blue-400" /> {room.name}
+          </h1>
+          {room.description && <p className="text-neutral-400 text-sm mt-2 max-w-2xl">{room.description}</p>}
+          <div className="flex items-center gap-3 mt-3 flex-wrap">
+            <span className="font-mono text-xs bg-neutral-900 border border-neutral-800 px-3 py-1.5 rounded-lg">{room.roomId}</span>
+            <button onClick={handleCopyLink} className="text-blue-400 text-xs hover:underline">
+              {linkCopied ? <><IconCheck className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.linkCopied')}</> : <><IconLink className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.copyJoinLink')}</>}
+            </button>
+          </div>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className={`text-xs px-2 py-1 rounded font-mono ${
+            room.type === 'PRIVATE' ? 'bg-neutral-800 text-neutral-400' : 'bg-blue-400/10 text-blue-400'
+          }`}>
+            {room.type}
+          </span>
+          <span className="text-xs px-2 py-1 rounded font-mono bg-neutral-800 text-neutral-300">
+            {room.status}
+          </span>
+        </div>
+      </div>
 
-            {errorMessage && (
-              <div className="mb-4 px-4 py-2 rounded-lg bg-red-950 border border-red-900 text-red-400 text-sm">
-                {errorMessage}
-              </div>
-            )}
+      {errorMessage && (
+        <div className="mt-4 px-4 py-2 rounded-lg bg-red-950 border border-red-900 text-red-400 text-sm">
+          {errorMessage}
+        </div>
+      )}
 
-            <div className="grid grid-cols-2 gap-3 text-sm mb-6 bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-              <InfoRow label={t('user.roomLobby.creator')} value={room.creatorName} />
-              <InfoRow label={t('user.roomLobby.questions')} value={room.questionCount} />
-              <InfoRow label={t('admin.common.language')} value={room.language} />
-              <InfoRow label={t('admin.problems.difficulty')} value={
-                <span className="space-x-1.5">
-                  {(room.difficulty || '').split(',').map((d) => (
-                    <span key={d} className={difficultyColor(d)}>{d.charAt(0) + d.slice(1).toLowerCase()}</span>
-                  ))}
-                </span>
-              } />
-              <InfoRow label={t('user.roomLobby.duration')} value={`${room.duration} ${t('user.rooms.min')}`} />
-              <InfoRow label={t('user.roomLobby.participants')} value={`${participantCount}${room.maxParticipants ? ` / ${room.maxParticipants}` : ''}`} />
-            </div>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px bg-neutral-800 border border-neutral-800 rounded-xl overflow-hidden my-6">
+        <InfoRow label={t('user.roomLobby.creator')} value={room.creatorName} />
+        <InfoRow label={t('user.roomLobby.questions')} value={room.questionCount} />
+        <InfoRow label={t('admin.common.language')} value={room.language} />
+        <InfoRow label={t('admin.problems.difficulty')} value={
+          <span className="space-x-1.5">
+            {(room.difficulty || '').split(',').map((d) => (
+              <span key={d} className={difficultyColor(d)}>{d.charAt(0) + d.slice(1).toLowerCase()}</span>
+            ))}
+          </span>
+        } />
+        <InfoRow label={t('user.roomLobby.duration')} value={`${room.duration} ${t('user.rooms.min')}`} />
+        <InfoRow label={t('user.roomLobby.participants')} value={`${participantCount}${room.maxParticipants ? ` / ${room.maxParticipants}` : ''}`} />
+      </div>
 
-            {room.startTime && (
-              <>
-                {startsInSeconds !== null && startsInSeconds > 0 && (
-                  <div className="mb-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-yellow-400/10 border border-yellow-400/30">
-                    <span className="text-xs text-yellow-400 font-semibold uppercase tracking-wide">{t('user.roomLobby.startsIn')}</span>
-                    <span className="font-mono text-lg font-bold text-yellow-300">{formatStartsIn(startsInSeconds)}</span>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {isClosed ? (
+              <section className="lg:col-span-2 bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+                <div className="flex items-center justify-between mb-4">
+                  <p className="text-sm font-semibold flex items-center gap-2">
+                    <IconTrophy className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('nav.leaderboard')}
+                  </p>
+                  <Link to={`/leaderboard/${roomId}`} className="text-[11px] text-blue-400 hover:underline">
+                    {t('user.roomLobby.fullView')} →
+                  </Link>
+                </div>
+
+                {leaderboardLoading && leaderboard.length === 0 ? (
+                  <p className="text-neutral-500 text-xs">{t('common.loading')}</p>
+                ) : leaderboard.length === 0 ? (
+                  <p className="text-neutral-500 text-xs">{t('user.roomLobby.noOneFinished')}</p>
+                ) : (
+                  <div className="space-y-2">
+                    {leaderboard.slice(0, 8).map((entry) => (
+                      <div key={entry.rank} className="flex items-center justify-between text-sm">
+                        <span className="flex items-center gap-2 text-neutral-300">
+                          <span className="text-neutral-500 w-4">{entry.rank}</span>
+                          {entry.name}
+                        </span>
+                        <span className="text-blue-400 font-semibold">{entry.score}</span>
+                      </div>
+                    ))}
                   </div>
                 )}
-                <p className="text-xs text-yellow-400/90 mb-6">
-                  ⏰ {t('user.roomLobby.fixedSchedulePrefix')} {new Date(room.startTime).toLocaleString()} → {t('user.roomLobby.fixedScheduleSuffix', { minutes: room.duration })}
-                </p>
-              </>
-            )}
-
-            <div className="flex items-center gap-3 mb-8 flex-wrap">
-              <span className="font-mono text-xs bg-neutral-900 border border-neutral-800 px-3 py-1.5 rounded-lg">{room.roomId}</span>
-              <button onClick={handleCopyLink} className="text-lime-400 text-xs hover:underline">
-                {linkCopied ? `✓ ${t('user.roomLobby.linkCopied')}` : `🔗 ${t('user.roomLobby.copyJoinLink')}`}
-              </button>
+              </section>
+        ) : (
+          <section className="lg:col-span-2 bg-neutral-900 border border-neutral-800 rounded-xl p-5 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <p className="text-sm font-semibold mb-3 flex items-center gap-2">
+                <span className="text-blue-400"><IconSparkle className="w-4 h-4" /></span> {t('user.roomLobby.whatToExpect')}
+              </p>
+              <ul className="space-y-3 text-xs text-neutral-400">
+                <li className="flex gap-2">
+                  <span className="text-blue-400"><IconClock className="w-4 h-4" /></span>
+                  <span>{t('user.roomLobby.expectStep1Prefix')} <b className="text-neutral-200">{t('user.roomLobby.enterRoomMode')}</b> {t('user.roomLobby.expectStep1Suffix')}</span>
+                </li>
+                {room.fullScreenRequired && (
+                  <li className="flex gap-2">
+                    <span className="text-blue-400"><IconMaximize className="w-4 h-4" /></span>
+                    <span>{t('user.roomLobby.expectFullScreenRequired')}</span>
+                  </li>
+                )}
+                <li className="flex gap-2">
+                  <span className="text-blue-400"><IconRepeat className="w-4 h-4" /></span>
+                  <span>{t('user.roomLobby.expectOneAttemptPrefix')} <b className="text-neutral-200">{t('user.roomLobby.oneAttemptOnly')}</b>. {t('user.roomLobby.expectOneAttemptSuffix')}</span>
+                </li>
+                <li className="flex gap-2">
+                  <span className="text-blue-400"><IconSave className="w-4 h-4" /></span>
+                  <span>{t('user.roomLobby.expectAutoSave')}</span>
+                </li>
+              </ul>
             </div>
 
-            {alreadyAttempted ? (
-              <div className="mb-8 px-4 py-3 rounded-lg bg-neutral-900 border border-neutral-800 text-neutral-300 text-sm">
-                {t('user.roomLobby.alreadyAttempted')}
-                <Link to={`/leaderboard/${roomId}`} className="text-lime-400 hover:underline ml-2">{t('user.roomLobby.viewLeaderboard')} →</Link>
-              </div>
-            ) : !participant ? (
-              room.status === 'COMPLETED' || room.status === 'EXPIRED' ? (
-                <p className="text-sm text-neutral-500 mb-8">{t('user.roomLobby.noLongerAcceptingParticipants')}</p>
-              ) : (
-                <button
-                  onClick={handleJoin}
-                  disabled={isJoining}
-                  className="mb-8 px-5 py-2.5 rounded-lg bg-lime-400 text-black text-sm font-semibold hover:bg-lime-300 transition disabled:opacity-60"
-                >
-                  {isJoining ? t('user.contests.joining') : t('user.rooms.join')}
-                </button>
-              )
-            ) : (
-              <button
-                onClick={() => setShowExamWarning(true)}
-                className="mb-8 px-5 py-2.5 rounded-lg bg-lime-400 text-black text-sm font-semibold hover:bg-lime-300 transition"
-              >
-                {t('user.roomLobby.enterAssessmentMode')} →
-              </button>
+            <div>
+              <p className="text-sm font-semibold mb-3 text-red-400 flex items-center gap-2">
+                <span><IconAlert className="w-4 h-4" /></span> {t('user.roomLobby.warnings')}
+              </p>
+              <ul className="space-y-3 text-xs text-neutral-400">
+                <li className="flex gap-2"><span className="text-red-400">•</span><span>{t('user.roomLobby.warning1Prefix')} <b className="text-red-400">{t('user.roomLobby.warning1Bold')}</b> {t('user.roomLobby.warning1Suffix')}</span></li>
+                <li className="flex gap-2"><span className="text-red-400">•</span><span>{t('user.roomLobby.warning2')}</span></li>
+                <li className="flex gap-2"><span className="text-red-400">•</span><span>{t('user.roomLobby.warning3')}</span></li>
+              </ul>
+            </div>
+          </section>
         )}
 
-        {isHost && (
-          <div className="border-t border-neutral-800 pt-6">
+        <aside className="bg-neutral-900 border border-neutral-800 rounded-xl p-5 flex flex-col gap-4">
+          {room.startTime && (
+            <>
+              {startsInSeconds !== null && startsInSeconds > 0 && (
+                <div className="rounded-lg bg-yellow-400/10 border border-yellow-400/30 px-4 py-3">
+                  <p className="text-[11px] text-yellow-400 font-semibold uppercase tracking-wide">{t('user.roomLobby.startsIn')}</p>
+                  <p className="font-mono text-2xl font-bold text-yellow-300">{formatStartsIn(startsInSeconds)}</p>
+                </div>
+              )}
+              <p className="text-xs text-yellow-400/90">
+                ⏰ {t('user.roomLobby.fixedSchedulePrefix')} {new Date(room.startTime).toLocaleString()} → {t('user.roomLobby.fixedScheduleSuffix', { minutes: room.duration })}
+              </p>
+            </>
+          )}
+
+          {alreadyAttempted ? (
+            <div className="px-4 py-3 rounded-lg bg-neutral-800 border border-neutral-700 text-neutral-300 text-sm">
+              {t('user.roomLobby.alreadyAttempted')}
+              <Link to={`/leaderboard/${roomId}`} className="text-blue-400 hover:underline ml-2">{t('user.roomLobby.viewLeaderboard')} →</Link>
+            </div>
+          ) : !participant ? (
+            isClosed ? (
+              <p className="text-sm text-neutral-500">{t('user.roomLobby.noLongerAcceptingParticipants')}</p>
+            ) : (
+              <button
+                onClick={handleJoin}
+                disabled={isJoining}
+                className="w-full py-3 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition disabled:opacity-60"
+              >
+                {isJoining ? t('user.rooms.joining') : t('user.rooms.join')}
+              </button>
+            )
+          ) : (
+            <button
+              onClick={() => setShowExamWarning(true)}
+              className="w-full py-3 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition"
+            >
+              {t('user.roomLobby.enterRoomMode')} →
+            </button>
+          )}
+
+          {!isClosed && (
+            <div className="mt-auto pt-4 border-t border-neutral-800">
+              <p className="text-[11px] uppercase tracking-wide text-neutral-500 mb-2">{t('user.roomLobby.questionPalette')}</p>
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-neutral-400">
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-blue-400 inline-block" /> {t('user.roomLobby.answered')}</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm border border-neutral-700 inline-block" /> {t('user.roomLobby.unanswered')}</span>
+                <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm border border-purple-500 inline-block" /> {t('user.roomLobby.markedForReview')}</span>
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+
+      {!isClosed && (
+        <section className="mt-6 bg-neutral-900 border border-neutral-800 rounded-xl p-5">
+          <p className="text-sm font-semibold mb-4"><IconClipboard className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.roomRules')}</p>
+          {room.fullScreenRequired && (
+            <div className="bg-yellow-400/10 border border-yellow-400/30 rounded-lg px-4 py-3 mb-4 text-xs text-neutral-300">
+              <b className="text-yellow-400">{t('user.roomLobby.proctoringNotice')}</b> {t('user.roomLobby.proctoringNoticeText')}
+            </div>
+          )}
+          <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3 text-xs text-neutral-400">
+            {ruleKeys.map((key, index) => (
+              <li key={key} className="flex gap-3">
+                <span className="w-5 h-5 shrink-0 rounded-full bg-blue-400/10 text-blue-400 text-[11px] font-semibold flex items-center justify-center">{index + 1}</span>
+                <span>{t(`user.roomLobby.${key}`, { minutes: room.duration })}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {isHost && (
+        <section className="mt-6 bg-neutral-900 border border-neutral-800 rounded-xl p-5">
             <button onClick={loadHostPanel} className="text-sm text-neutral-400 hover:text-white mb-4">
-              🛠 {t('user.roomLobby.hostControls')} {showHostPanel ? '▲' : '▼'}
+              <IconWrench className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.hostControls')} {showHostPanel ? '▲' : '▼'}
             </button>
             {showHostPanel && (
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-2">
-                  <button onClick={handleStartRoom} className="px-3 py-1.5 rounded-lg bg-neutral-800 border border-neutral-700 text-xs hover:text-lime-400">{t('user.roomLobby.startRoom')}</button>
+                  <button onClick={handleStartRoom} className="px-3 py-1.5 rounded-lg bg-neutral-800 border border-neutral-700 text-xs hover:text-blue-400">{t('user.roomLobby.startRoom')}</button>
                   <button onClick={handleEndRoom} className="px-3 py-1.5 rounded-lg bg-neutral-800 border border-neutral-700 text-xs hover:text-yellow-400">{t('user.roomLobby.endRoom')}</button>
-                  <button onClick={handleExport} className="px-3 py-1.5 rounded-lg bg-neutral-800 border border-neutral-700 text-xs hover:text-lime-400">{t('user.roomLobby.exportResultsCsv')}</button>
-                  <Link to={`/leaderboard/${roomId}`} className="px-3 py-1.5 rounded-lg bg-neutral-800 border border-neutral-700 text-xs hover:text-lime-400">{t('user.roomLobby.liveLeaderboard')}</Link>
+                  <button onClick={handleExport} className="px-3 py-1.5 rounded-lg bg-neutral-800 border border-neutral-700 text-xs hover:text-blue-400">{t('user.roomLobby.exportResultsCsv')}</button>
+                  <Link to={`/leaderboard/${roomId}`} className="px-3 py-1.5 rounded-lg bg-neutral-800 border border-neutral-700 text-xs hover:text-blue-400">{t('user.roomLobby.liveLeaderboard')}</Link>
                   <button onClick={handleDeleteRoom} className="px-3 py-1.5 rounded-lg bg-red-950 border border-red-900 text-xs text-red-400 hover:bg-red-900">{t('user.roomLobby.deleteRoom')}</button>
                 </div>
 
                 <p className="text-sm font-semibold text-neutral-300 mb-1">
-                  📊 {t('user.roomLobby.detailedLeaderboard')} <span className="text-neutral-500 font-normal">({t('user.roomLobby.hostViewNote')})</span>
+                  <IconBarChart className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.detailedLeaderboard')} <span className="text-neutral-500 font-normal">({t('user.roomLobby.hostViewNote')})</span>
                 </p>
                 <div className="border border-neutral-800 rounded-xl divide-y divide-neutral-800">
                   {hostParticipants.length === 0 ? (
@@ -447,14 +565,14 @@ function RoomLobby() {
                               <td className="px-4 py-2 text-neutral-400">{p.userEmail}</td>
                               <td className="px-4 py-2">
                                 {p.submittedAt ? (
-                                  <span className="text-lime-400">✓ {t('user.roomLobby.submitted')}</span>
+                                  <span className="text-blue-400"><IconCheck className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.submitted')}</span>
                                 ) : p.attempted ? (
                                   <span className="text-yellow-400">⏳ {t('user.roomLobby.inProgress')}</span>
                                 ) : (
                                   <span className="text-neutral-500">{t('user.roomLobby.joined')}</span>
                                 )}
                               </td>
-                              <td className="px-4 py-2 text-right font-semibold text-lime-400">{p.score}</td>
+                              <td className="px-4 py-2 text-right font-semibold text-blue-400">{p.score}</td>
                               <td className="px-4 py-2 text-right text-neutral-400 font-mono text-xs">
                                 {p.timeTakenSeconds != null
                                   ? `${Math.floor(p.timeTakenSeconds / 60)}m ${p.timeTakenSeconds % 60}s`
@@ -470,146 +588,56 @@ function RoomLobby() {
                 </div>
               </div>
             )}
-          </div>
-        )}
-          </div>
-
-          <div className="space-y-4">
-            {(room.status === 'COMPLETED' || room.status === 'EXPIRED') ? (
-              <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-                <div className="flex items-center justify-between mb-4">
-                  <p className="text-sm font-semibold flex items-center gap-2">
-                    🏆 {t('nav.leaderboard')}
-                  </p>
-                  <Link to={`/leaderboard/${roomId}`} className="text-[11px] text-lime-400 hover:underline">
-                    {t('user.roomLobby.fullView')} →
-                  </Link>
-                </div>
-
-                {leaderboardLoading && leaderboard.length === 0 ? (
-                  <p className="text-neutral-500 text-xs">{t('common.loading')}</p>
-                ) : leaderboard.length === 0 ? (
-                  <p className="text-neutral-500 text-xs">{t('user.roomLobby.noOneFinished')}</p>
-                ) : (
-                  <div className="space-y-2">
-                    {leaderboard.slice(0, 8).map((entry) => (
-                      <div key={entry.rank} className="flex items-center justify-between text-sm">
-                        <span className="flex items-center gap-2 text-neutral-300">
-                          <span className="text-neutral-500 w-4">{entry.rank}</span>
-                          {entry.name}
-                        </span>
-                        <span className="text-lime-400 font-semibold">{entry.score}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <>
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-              <p className="text-sm font-semibold mb-3 flex items-center gap-2">
-                <span className="text-lime-400">✦</span> {t('user.roomLobby.whatToExpect')}
-              </p>
-              <ul className="space-y-3 text-xs text-neutral-400">
-                <li className="flex gap-2">
-                  <span className="text-lime-400">⏱</span>
-                  <span>{t('user.roomLobby.expectStep1Prefix')} <b className="text-neutral-200">{t('user.roomLobby.enterAssessmentMode')}</b> {t('user.roomLobby.expectStep1Suffix')}</span>
-                </li>
-                {room.fullScreenRequired && (
-                  <li className="flex gap-2">
-                    <span className="text-lime-400">⛶</span>
-                    <span>{t('user.roomLobby.expectFullScreenRequired')}</span>
-                  </li>
-                )}
-                <li className="flex gap-2">
-                  <span className="text-lime-400">🔁</span>
-                  <span>{t('user.roomLobby.expectOneAttemptPrefix')} <b className="text-neutral-200">{t('user.roomLobby.oneAttemptOnly')}</b>. {t('user.roomLobby.expectOneAttemptSuffix')}</span>
-                </li>
-                <li className="flex gap-2">
-                  <span className="text-lime-400">💾</span>
-                  <span>{t('user.roomLobby.expectAutoSave')}</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="bg-neutral-900 border border-red-900/40 rounded-xl p-5">
-              <p className="text-sm font-semibold mb-3 text-red-400 flex items-center gap-2">
-                <span>⚠</span> {t('user.roomLobby.warnings')}
-              </p>
-              <ul className="space-y-2 text-xs text-neutral-400">
-                <li>{t('user.roomLobby.warning1Prefix')} <b className="text-red-400">{t('user.roomLobby.warning1Bold')}</b> {t('user.roomLobby.warning1Suffix')}</li>
-                <li>{t('user.roomLobby.warning2')}</li>
-                <li>{t('user.roomLobby.warning3')}</li>
-              </ul>
-            </div>
-
-            <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-5">
-              <p className="text-sm font-semibold mb-3 flex items-center gap-2">
-                <span className="text-lime-400">🧩</span> {t('user.roomLobby.questionPalette')}
-              </p>
-              <div className="flex items-center gap-2 text-[11px] text-neutral-400 mb-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-lime-400 inline-block" /> {t('user.roomLobby.answered')}
-              </div>
-              <div className="flex items-center gap-2 text-[11px] text-neutral-400 mb-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm border border-neutral-700 inline-block" /> {t('user.roomLobby.unanswered')}
-              </div>
-              <div className="flex items-center gap-2 text-[11px] text-neutral-400">
-                <span className="w-2.5 h-2.5 rounded-sm border border-purple-500 inline-block" /> {t('user.roomLobby.markedForReview')}
-              </div>
-            </div>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
+        </section>
+      )}
 
       {showExamWarning && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 px-4 py-8 overflow-y-auto">
-          <div className="w-full max-w-lg bg-neutral-900 border border-neutral-800 rounded-2xl p-6 my-auto">
-            <h3 className="text-white font-semibold text-base mb-4">📋 {t('user.roomLobby.assessmentRules')}</h3>
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 px-4 py-4 overflow-hidden">
+          <div className="w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain bg-neutral-900 border border-neutral-800 rounded-2xl p-6">
+            <h3 className="text-white font-semibold text-base mb-4"><IconClipboard className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.roomRules')}</h3>
 
-            <ul className="space-y-2.5 text-sm text-neutral-300 mb-5">
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-neutral-300 mb-5">
               <li className="flex gap-2">
-                <span className="text-lime-400 shrink-0">✓</span>
+                <span className="text-blue-400 shrink-0"><IconCheck className="w-3.5 h-3.5" /></span>
                 {t('user.roomLobby.rule1', { minutes: room.duration })}
               </li>
               <li className="flex gap-2">
-                <span className="text-lime-400 shrink-0">✓</span>
+                <span className="text-blue-400 shrink-0"><IconCheck className="w-3.5 h-3.5" /></span>
                 {t('user.roomLobby.rule2')}
               </li>
               <li className="flex gap-2">
-                <span className="text-lime-400 shrink-0">✓</span>
+                <span className="text-blue-400 shrink-0"><IconCheck className="w-3.5 h-3.5" /></span>
                 {t('user.roomLobby.rule3')}
               </li>
               {room.fullScreenRequired && (
                 <>
                   <li className="flex gap-2">
-                    <span className="text-red-400 shrink-0">⚠</span>
+                    <span className="text-red-400 shrink-0"><IconAlert className="w-3.5 h-3.5" /></span>
                     {t('user.roomLobby.rule4')}
                   </li>
                   <li className="flex gap-2">
-                    <span className="text-red-400 shrink-0">⚠</span>
+                    <span className="text-red-400 shrink-0"><IconAlert className="w-3.5 h-3.5" /></span>
                     {t('user.roomLobby.rule5')}
                   </li>
                 </>
               )}
               <li className="flex gap-2">
-                <span className="text-lime-400 shrink-0">✓</span>
+                <span className="text-blue-400 shrink-0"><IconCheck className="w-3.5 h-3.5" /></span>
                 {t('user.roomLobby.rule6')}
               </li>
               <li className="flex gap-2">
-                <span className="text-lime-400 shrink-0">✓</span>
+                <span className="text-blue-400 shrink-0"><IconCheck className="w-3.5 h-3.5" /></span>
                 {t('user.roomLobby.rule7')}
               </li>
               <li className="flex gap-2">
-                <span className="text-lime-400 shrink-0">✓</span>
+                <span className="text-blue-400 shrink-0"><IconCheck className="w-3.5 h-3.5" /></span>
                 {t('user.roomLobby.rule8')}
               </li>
             </ul>
 
             {room.fullScreenRequired && (
               <div className="bg-red-950/50 border border-red-900 rounded-lg p-3 mb-5">
-                <p className="text-red-400 text-xs font-semibold mb-1">⚠ {t('user.roomLobby.proctoringNotice')}</p>
+                <p className="text-red-400 text-xs font-semibold mb-1"><IconAlert className="w-3.5 h-3.5 inline-block align-[-2px]" /> {t('user.roomLobby.proctoringNotice')}</p>
                 <p className="text-red-300/80 text-xs">
                   {t('user.roomLobby.proctoringNoticeText')}
                 </p>
@@ -621,7 +649,7 @@ function RoomLobby() {
                 type="checkbox"
                 checked={rulesAcknowledged}
                 onChange={(event) => setRulesAcknowledged(event.target.checked)}
-                className="accent-lime-400 w-4 h-4 mt-0.5"
+                className="accent-blue-400 w-4 h-4 mt-0.5"
               />
               {t('user.roomLobby.rulesAcknowledgeLabel')}
             </label>
@@ -636,9 +664,9 @@ function RoomLobby() {
               <button
                 onClick={handleConfirmEnter}
                 disabled={isEntering || !rulesAcknowledged}
-                className="flex-1 py-2.5 rounded-lg bg-lime-400 text-black text-sm font-semibold hover:bg-lime-300 transition disabled:opacity-40"
+                className="flex-1 py-2.5 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition disabled:opacity-40"
               >
-                {isEntering ? t('user.roomLobby.startingEllipsis') : `▷ ${t('user.roomLobby.startAssessmentNow')}`}
+                {isEntering ? t('user.roomLobby.startingEllipsis') : `▷ ${t('user.roomLobby.startRoomNow')}`}
               </button>
             </div>
           </div>
@@ -650,11 +678,11 @@ function RoomLobby() {
 
 function InfoRow({ label, value }) {
   return (
-    <div>
+    <div className="bg-neutral-900 px-5 py-4">
       <p className="text-[11px] text-neutral-500 uppercase tracking-wide">{label}</p>
-      <p className="text-white font-medium">{value}</p>
+      <p className="text-white font-semibold">{value}</p>
     </div>
   )
 }
 
-export default RoomLobby
+export default RoomLobbyPage

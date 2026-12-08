@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconGlobe } from './Icons.jsx'
 import { useTranslation } from 'react-i18next'
 import { getOrBuildLanguageBundle } from '../i18n/dynamicTranslate.js'
 
@@ -57,7 +58,7 @@ function LanguageSwitcher() {
         className="w-8 h-8 rounded-lg bg-neutral-800 border border-neutral-700
                    flex items-center justify-center hover:bg-neutral-700 transition text-neutral-300 text-sm"
       >
-        🌐
+        <IconGlobe className="w-4 h-4" />
       </button>
 
       {open && (
@@ -71,7 +72,7 @@ function LanguageSwitcher() {
                 disabled={loadingCode !== null}
                 className={
                   i18n.language === lang.code
-                    ? 'w-full text-left px-3 py-2 text-xs bg-lime-400 text-black font-medium'
+                    ? 'w-full text-left px-3 py-2 text-xs bg-blue-400 text-black font-medium'
                     : 'w-full text-left px-3 py-2 text-xs text-neutral-300 hover:bg-neutral-800 hover:text-white disabled:opacity-50'
                 }
               >

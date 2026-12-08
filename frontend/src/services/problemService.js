@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:8080/api/admin/problems'
+const API_BASE_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:8080/api')}/admin/problems`
 
 export async function getAllProblems() {
   const response = await fetch(API_BASE_URL)
