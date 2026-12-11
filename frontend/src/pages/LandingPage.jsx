@@ -65,6 +65,8 @@ const Arrow = () => (
 
 function LandingPage() {
   const { t } = useTranslation()
+  const loggedIn = Boolean(localStorage.getItem('token'))
+  const startTo = loggedIn ? (localStorage.getItem('role') === 'ADMIN' ? '/admin/problems' : '/user/problems') : '/signup'
 
   // scroll progress bar, scroll reveal and card spotlight
   useEffect(() => {
@@ -128,8 +130,8 @@ function LandingPage() {
           </h1>
           <p style={{ '--d': '340ms' }} className="hrise mb-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-[22px]">{t('landing.heroDescription')}</p>
           <div style={{ '--d': '460ms' }} className="hrise mb-6 flex flex-wrap gap-4">
-            <Link to="/signup" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-3.5 text-sm font-bold text-black hover:opacity-90 sm:w-auto lg:px-9 lg:text-[17px]"><IconRocket className="h-4 w-4 lg:h-5 lg:w-5" />{t('landing.getStarted')}</Link>
-            <Link to="/login" className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-8 py-3.5 text-sm font-semibold hover:bg-surface-2 sm:w-auto lg:px-9 lg:text-[17px]"><IconLogIn className="h-4 w-4 lg:h-5 lg:w-5" />{t('common.logIn')}</Link>
+            <Link to={startTo} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-3.5 text-sm font-bold text-black hover:opacity-90 sm:w-auto lg:px-9 lg:text-[17px]"><IconRocket className="h-4 w-4 lg:h-5 lg:w-5" />{t('landing.getStarted')}</Link>
+            {!loggedIn && <Link to="/login" className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-8 py-3.5 text-sm font-semibold hover:bg-surface-2 sm:w-auto lg:px-9 lg:text-[17px]"><IconLogIn className="h-4 w-4 lg:h-5 lg:w-5" />{t('common.logIn')}</Link>}
           </div>
           <div style={{ '--d': '580ms' }} className="hrise flex flex-wrap gap-x-14 gap-y-5">
             {['Languages', 'AutoGrading', 'Leaderboard'].map((k) => (
@@ -213,7 +215,7 @@ function LandingPage() {
         <div className="rv ctabox w-full rounded-3xl border border-accent/25 bg-gradient-to-b from-blue-400/10 to-transparent px-6 py-16 text-center">
           <h2 className="mb-4 text-3xl font-bold sm:text-4xl">{t('landing.ctaTitle')}</h2>
           <p className="mx-auto mb-8 max-w-2xl text-muted">{t('landing.ctaDescription')}</p>
-          <Link to="/signup" className="shine inline-block rounded-full bg-accent px-8 py-3 text-sm font-bold text-black hover:opacity-90">{t('landing.getStarted')}</Link>
+          <Link to={startTo} className="shine inline-block rounded-full bg-accent px-8 py-3 text-sm font-bold text-black hover:opacity-90">{t('landing.getStarted')}</Link>
         </div>
       </section>
     </main>
