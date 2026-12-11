@@ -321,6 +321,7 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
       {mobileOpen && createPortal(
         <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-bg px-8 py-5 border-t border-border" style={{ top: menuTop }}>
           <div className="flex flex-col gap-3">
+            {loggedIn && <Link to={dashPath} className="rounded-xl bg-accent py-3 text-center text-sm font-bold text-black">{dashLabel}</Link>}
             {mobileLinks.map((l) => (
               <Link key={l.to} to={l.to} className="flex items-center gap-3 rounded-xl border border-accent/40 px-3 py-2 text-sm font-semibold text-foreground hover:bg-surface-2">
                 <span className="grid size-8 place-items-center rounded-lg bg-accent/15 text-blue-600 dark:text-accent [&>svg]:h-4 [&>svg]:w-4">{l.icon}</span>
@@ -331,7 +332,6 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
           <div className="mt-5 flex flex-col gap-3 border-t border-border pt-5">
             {loggedIn ? (
               <>
-                <Link to={dashPath} className="rounded-xl bg-accent py-3 text-center text-sm font-bold text-black">{dashLabel}</Link>
                 <button onClick={logout} className="rounded-xl border border-red-500/40 py-3 text-sm font-semibold text-red-400">{t('common.logout')}</button>
               </>
             ) : (
