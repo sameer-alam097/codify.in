@@ -76,7 +76,6 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
   const [learnOpen, setLearnOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
   const [userOpen, setUserOpen] = useState(false)
-  const [sideMenuOpen, setSideMenuOpen] = useState(false)
   const userRef = useRef(null)
   const headerRef = useRef(null)
   const [menuTop, setMenuTop] = useState(64)
@@ -88,7 +87,7 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
   // refresh auth state + close menus on every navigation
   useEffect(() => {
     setAuth(readAuth())
-    setMobileOpen(false); setLearnOpen(false); setMoreOpen(false); setUserOpen(false); setSideMenuOpen(false)
+    setMobileOpen(false); setLearnOpen(false); setMoreOpen(false); setUserOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
@@ -107,14 +106,14 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
   // Mobile menu is rendered in a portal (backdrop-filter on the header would
   // otherwise trap `position: fixed`), so measure where the header ends.
   useEffect(() => {
-    if (!mobileOpen && !sideMenuOpen) return
+    if (!mobileOpen) return
     const measure = () => {
       if (headerRef.current) setMenuTop(Math.round(headerRef.current.getBoundingClientRect().bottom))
     }
     measure()
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
-  }, [mobileOpen, sideMenuOpen])
+  }, [mobileOpen])
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
@@ -182,6 +181,12 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
   const visibleMain = isAdmin ? adminLinks : mainLinks
   const visibleLearn = isAdmin ? [] : learnItems
   const dashPath = isAdmin ? '/admin' : '/user'
+  // Mobile menu: site links + any dashboard pages not already listed
+  const siteLinks = [...visibleMain, ...visibleLearn, ...moreItems]
+  const mobileLinks = [
+    ...siteLinks,
+    ...menuLinks.filter((m) => m.to !== dashPath && !siteLinks.some((l) => l.to === m.to)),
+  ]
   const dashLabel = isAdmin ? t('site.nav.adminPanel') : t('site.nav.dashboard')
   const initial = (auth.name || 'U').trim().charAt(0).toUpperCase()
 
@@ -302,21 +307,9 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
 
         {/* Mobile controls */}
         <div className="flex lg:hidden ml-auto items-center gap-2">
-          {menuLinks.length > 0 && (
-            <button
-              type="button"
-              aria-expanded={sideMenuOpen}
-              onClick={() => { setMobileOpen(false); setSideMenuOpen((v) => !v) }}
-              className={`flex h-9 items-center gap-1 rounded-full border px-3 text-sm font-semibold ${
-                sideMenuOpen ? 'border-accent bg-accent text-black' : 'border-border bg-surface text-foreground'
-              }`}
-            >
-              Menu <Chevron open={sideMenuOpen} />
-            </button>
-          )}
           {SHOW_TRANSLATION && <LanguageSwitcher />}
           <ThemeToggle />
-          <button aria-label="Menu" onClick={() => { setSideMenuOpen(false); setMobileOpen((v) => !v) }} className="grid size-9 place-items-center rounded-full border border-border bg-surface text-foreground">
+          <button aria-label="Menu" onClick={() => { setMobileOpen((v) => !v) }} className="grid size-9 place-items-center rounded-full border border-border bg-surface text-foreground">
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {mobileOpen ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
@@ -324,39 +317,13 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
         </div>
       </div>
 
-      {/* Dashboard links (admin / user) — "Menu" button in the mobile navbar */}
-      {sideMenuOpen && createPortal(
-        <div className="lg:hidden">
-          <div className="fixed inset-0 z-40" onClick={() => setSideMenuOpen(false)} />
-          <div className="fixed inset-x-3 z-50 flex max-h-[70vh] flex-col gap-0.5 overflow-y-auto rounded-2xl border border-border bg-surface p-2 shadow-xl" style={{ top: menuTop + 6 }}>
-            {menuLinks.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.end}
-                onClick={() => setSideMenuOpen(false)}
-                className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm ${
-                    isActive ? 'bg-accent font-semibold text-black' : 'font-medium text-foreground hover:bg-surface-2'
-                  }`
-                }
-              >
-                <span className="grid size-6 place-items-center [&>svg]:h-4 [&>svg]:w-4">{l.icon}</span>
-                {l.label}
-              </NavLink>
-            ))}
-          </div>
-        </div>,
-        document.body
-      )}
-
       {/* Mobile menu */}
       {mobileOpen && createPortal(
         <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-bg px-8 py-5 border-t border-border" style={{ top: menuTop }}>
           <div className="flex flex-col gap-3">
-            {[...visibleMain, ...visibleLearn, ...moreItems].map((l) => (
+            {mobileLinks.map((l) => (
               <Link key={l.to} to={l.to} className="flex items-center gap-3 rounded-xl border border-accent/40 px-3 py-2 text-sm font-semibold text-foreground hover:bg-surface-2">
-                <span className="grid size-8 place-items-center rounded-lg bg-accent/15 text-blue-600 dark:text-accent">{l.icon}</span>
+                <span className="grid size-8 place-items-center rounded-lg bg-accent/15 text-blue-600 dark:text-accent [&>svg]:h-4 [&>svg]:w-4">{l.icon}</span>
                 {l.label}
               </Link>
             ))}
