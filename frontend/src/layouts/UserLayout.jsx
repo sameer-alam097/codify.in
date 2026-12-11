@@ -3,6 +3,7 @@ import { useLocation, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import SiteNavbar from '../components/SiteNavbar.jsx'
 import SidebarAccountCard from '../components/SidebarAccountCard.jsx'
+import SidebarShell from '../components/SidebarShell.jsx'
 import useAppScale from '../hooks/useAppScale.js'
 import AiChatWidget from '../components/AiChatWidget.jsx'
 import PageGuard from '../components/PageGuard.jsx'
@@ -93,7 +94,7 @@ function UserLayout() {
 
       <div className="flex flex-1 overflow-hidden">
 
-        <aside className="w-[14rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col shrink-0 h-full overflow-y-auto bg-black">
+        <SidebarShell className="w-[14rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col shrink-0 h-full overflow-y-auto bg-black">
           <nav className="flex-1 space-y-1">
             {sidebarItems.map((item) => {
               const hasChildren = Boolean(item.children)
@@ -151,9 +152,9 @@ function UserLayout() {
           </nav>
 
           <SidebarAccountCard label={t('nav.userAccount', 'User Account')} />
-        </aside>
+        </SidebarShell>
 
-        <main className="flex-1 px-10 py-5 overflow-y-auto">
+        <main className="flex-1 px-4 md:px-10 py-5 overflow-y-auto">
           <PageGuard>
             <Outlet />
           </PageGuard>

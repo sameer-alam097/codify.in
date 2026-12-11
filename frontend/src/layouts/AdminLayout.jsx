@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import SiteNavbar from '../components/SiteNavbar.jsx'
 import SidebarAccountCard from '../components/SidebarAccountCard.jsx'
+import SidebarShell from '../components/SidebarShell.jsx'
 import useAppScale from '../hooks/useAppScale.js'
 import { IconGrid, IconFolder, IconUsers, IconShield, IconListChecks, IconTrophy, IconAward, IconHeadset, IconPlus, IconSettings, IconUser } from '../components/Icons.jsx'
 
@@ -31,7 +32,7 @@ function AdminLayout() {
 
       <div className="flex flex-1 overflow-hidden">
 
-        <aside className="w-[15rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col shrink-0 h-full overflow-y-auto bg-black">
+        <SidebarShell className="w-[15rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col shrink-0 h-full overflow-y-auto bg-black">
           <nav className="flex-1 space-y-1">
             {sidebarLinks.map((link) => (
               <NavLink
@@ -50,7 +51,7 @@ function AdminLayout() {
           </nav>
 
           <SidebarAccountCard label={t('nav.adminAccount', 'Admin Account')} />
-        </aside>
+        </SidebarShell>
 
         <main className="flex-1 p-5 overflow-y-auto">
           <Outlet />

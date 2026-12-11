@@ -116,7 +116,7 @@ function LandingPage() {
       <div id="lp-pbar" />
 
       {/* Hero */}
-      <section className="relative grid w-full items-start gap-12 overflow-hidden px-8 pb-12 pt-10 sm:px-12 lg:grid-cols-2 lg:px-16">
+      <section className="relative grid w-full items-start gap-12 overflow-hidden px-8 pb-12 pt-5 sm:px-12 sm:pt-10 lg:grid-cols-2 lg:px-16">
         <div className="blob pointer-events-none absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-accent/10 blur-3xl" />
         <div className="relative">
           <span style={{ '--d': '100ms' }} className="hrise mb-3.5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/5 px-4 py-2 font-mono text-xs uppercase tracking-widest text-blue-600 dark:text-accent lg:text-[13px]">
