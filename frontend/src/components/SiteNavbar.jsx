@@ -187,6 +187,11 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
     ...siteLinks,
     ...menuLinks.filter((m) => m.to !== dashPath && !siteLinks.some((l) => l.to === m.to)),
   ]
+  // Dashboard is a normal row (with icon) like the rest; the active page is highlighted
+  const mobileItems = [
+    ...(loggedIn ? [{ to: dashPath, label: t('nav.dashboard'), end: true, icon: <IconGrid /> }] : []),
+    ...mobileLinks,
+  ]
   const dashLabel = isAdmin ? t('site.nav.adminPanel') : t('site.nav.dashboard')
   const initial = (auth.name || 'U').trim().charAt(0).toUpperCase()
 
@@ -321,12 +326,28 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
       {mobileOpen && createPortal(
         <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-bg px-8 py-5 border-t border-border" style={{ top: menuTop }}>
           <div className="flex flex-col gap-3">
-            {loggedIn && <Link to={dashPath} className="rounded-xl bg-accent py-3 text-center text-sm font-bold text-black">{dashLabel}</Link>}
-            {mobileLinks.map((l) => (
-              <Link key={l.to} to={l.to} className="flex items-center gap-3 rounded-xl border border-accent/40 px-3 py-2 text-sm font-semibold text-foreground hover:bg-surface-2">
-                <span className="grid size-8 place-items-center rounded-lg bg-accent/15 text-blue-600 dark:text-accent [&>svg]:h-4 [&>svg]:w-4">{l.icon}</span>
-                {l.label}
-              </Link>
+            {mobileItems.map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                end={l.end}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 rounded-xl border px-3 py-2 text-sm font-semibold ${
+                    isActive
+                      ? 'border-accent bg-accent text-black'
+                      : 'border-accent/40 text-foreground hover:bg-surface-2'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className={`grid size-8 place-items-center rounded-lg [&>svg]:h-4 [&>svg]:w-4 ${
+                      isActive ? 'bg-black/15 text-black' : 'bg-accent/15 text-blue-600 dark:text-accent'
+                    }`}>{l.icon}</span>
+                    {l.label}
+                  </>
+                )}
+              </NavLink>
             ))}
           </div>
           <div className="mt-5 flex flex-col gap-3 border-t border-border pt-5">
