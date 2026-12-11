@@ -118,7 +118,8 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
-    return () => { document.body.style.overflow = '' }
+    document.body.classList.toggle('nav-open', mobileOpen)
+    return () => { document.body.style.overflow = ''; document.body.classList.remove('nav-open') }
   }, [mobileOpen])
 
   function logout() {

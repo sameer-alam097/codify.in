@@ -133,7 +133,7 @@ function AiChatWidget() {
   return (
     <>
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[480px] max-h-[70vh]
+        <div className="[body.nav-open_&]:hidden fixed bottom-24 right-6 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[480px] max-h-[70vh]
                         bg-neutral-900 border border-neutral-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
 
           <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-800 shrink-0">
@@ -212,7 +212,7 @@ function AiChatWidget() {
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         title="AI Chat Assistant"
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-blue-400 text-black
+        className="[body.nav-open_&]:hidden fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-blue-400 text-black
                    shadow-lg hover:bg-blue-300 hover:scale-105 transition flex items-center justify-center"
       >
         {isOpen ? <IconX className="w-6 h-6" /> : <IconSparkle className="w-6 h-6" />}
