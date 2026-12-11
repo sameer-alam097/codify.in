@@ -2,6 +2,7 @@ import SiteNavbar from '../components/SiteNavbar.jsx'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import AuthSidePanel from '../components/AuthSidePanel.jsx'
 import { forgotPassword, resetPassword } from '../services/authService.js'
 import { SHOW_TRANSLATION } from '../config/features.js'
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
@@ -66,20 +67,22 @@ function ForgotPasswordPage() {
   return (
     <div className="min-h-screen bg-black text-white flex flex-col">
       <SiteNavbar />
-      <div className="flex flex-1 items-start justify-center px-4 pt-4 pb-10">
-      <div className="w-full max-w-md bg-neutral-900 rounded-2xl p-8 shadow-lg border border-neutral-800">
+      <div className="flex flex-1">
+      <AuthSidePanel />
+      <div className="w-full lg:w-1/2 flex items-start lg:items-center justify-center px-4 pt-4 pb-10 lg:py-10">
+      <div className="w-full max-w-md bg-neutral-900 rounded-2xl p-8 shadow-lg border border-neutral-800 lg:bg-transparent lg:p-0 lg:shadow-none lg:border-0">
 
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center justify-between mb-6 lg:mb-3">
           <Link to="/" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition">
             ← {t('common.backToHome')}
           </Link>
           {SHOW_TRANSLATION && <LanguageSwitcher />}
         </div>
 
-        <h1 className="text-2xl font-bold text-white mb-1 text-center">
+        <h1 className="text-2xl font-bold text-white mb-1 text-center lg:font-display lg:text-3xl lg:text-left">
           {t('auth.forgotPasswordTitle')}
         </h1>
-        <p className="text-neutral-400 text-sm text-center mb-6">
+        <p className="text-neutral-400 text-sm text-center mb-6 lg:text-left lg:mb-8">
           {step === 1
             ? t('auth.forgotPasswordStep1Subtitle')
             : t('auth.forgotPasswordStep2Subtitle')}
@@ -187,12 +190,13 @@ function ForgotPasswordPage() {
           </form>
         )}
 
-        <p className="text-center text-sm text-neutral-400 mt-6">
+        <p className="text-center text-sm text-neutral-400 mt-6 lg:text-left">
           {t('auth.rememberedPassword')}{' '}
           <Link to="/login" className="text-blue-400 hover:underline">
             {t('common.logIn')}
           </Link>
         </p>
+      </div>
       </div>
       </div>
     </div>
