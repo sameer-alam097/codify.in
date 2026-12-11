@@ -352,9 +352,9 @@ export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
       {/* Mobile menu */}
       {mobileOpen && createPortal(
         <div className="lg:hidden fixed inset-x-0 bottom-0 z-40 overflow-y-auto bg-bg px-8 py-5 border-t border-border" style={{ top: menuTop }}>
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-3">
             {[...visibleMain, ...visibleLearn, ...moreItems].map((l) => (
-              <Link key={l.to} to={l.to} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-foreground hover:bg-surface-2">
+              <Link key={l.to} to={l.to} className="flex items-center gap-3 rounded-xl border border-accent/40 px-3 py-2 text-sm font-semibold text-foreground hover:bg-surface-2">
                 <span className="grid size-8 place-items-center rounded-lg bg-accent/15 text-blue-600 dark:text-accent">{l.icon}</span>
                 {l.label}
               </Link>
