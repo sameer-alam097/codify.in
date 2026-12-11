@@ -9,6 +9,7 @@ import LanguageSwitcher from './LanguageSwitcher.jsx'
 import {
   IconHome, IconFolder, IconTrophy, IconFlag, IconAward, IconFileText, IconUser,
   IconSettings, IconLogOut, IconHeadset, IconShield, IconGrid, IconGlobe,
+  IconPlus, IconUsers, IconListChecks,
 } from './Icons.jsx'
 
 const Chevron = ({ open }) => (
@@ -65,7 +66,7 @@ function Dropdown({ label, icon, items, isOpen, setOpen, onPick }) {
   )
 }
 
-export default function SiteNavbar({ menuLinks = [] }) {
+export default function SiteNavbar({ menuLinks: pageMenuLinks = [] }) {
   const { t } = useTranslation()
   const location = useLocation()
   const navigate = useNavigate()
@@ -125,6 +126,34 @@ export default function SiteNavbar({ menuLinks = [] }) {
     setAuth(readAuth())
     navigate('/login')
   }
+
+  // Dashboard links for the mobile "Menu" button. Admin/User layouts pass their
+  // own list; on other pages (Home etc.) a logged-in user gets this default.
+  const defaultMenuLinks = !loggedIn ? [] : isAdmin ? [
+    { to: '/admin', label: t('nav.dashboard'), end: true, icon: <IconGrid /> },
+    { to: '/admin/problems', label: t('nav.problemManagement'), icon: <IconFolder /> },
+    { to: '/admin/bulk-add', label: t('nav.bulkAddProblems', 'Bulk Add Problems'), icon: <IconPlus /> },
+    { to: '/admin/users', label: t('nav.userManagement'), icon: <IconUsers /> },
+    { to: '/admin/admins', label: t('nav.adminManagement'), icon: <IconShield /> },
+    { to: '/admin/submissions', label: t('nav.submissions'), icon: <IconListChecks /> },
+    { to: '/admin/leaderboard', label: t('nav.leaderboard'), icon: <IconTrophy /> },
+    { to: '/admin/contests', label: t('nav.contests'), icon: <IconAward /> },
+    { to: '/admin/avatars', label: t('nav.avatars', 'Avatars'), icon: <IconUser /> },
+    { to: '/admin/page-control', label: t('nav.pageControl', 'Page Control'), icon: <IconSettings /> },
+    { to: '/admin/support', label: t('nav.supportCenter'), icon: <IconHeadset /> },
+  ] : [
+    { to: '/user', label: t('nav.dashboard'), end: true, icon: <IconHome /> },
+    { to: '/user/problems', label: t('nav.problems'), icon: <IconFolder /> },
+    { to: '/user/submissions', label: t('nav.mySubmissions'), icon: <IconFileText /> },
+    { to: '/user/leaderboard', label: t('nav.leaderboard'), icon: <IconTrophy /> },
+    { to: '/user/rooms', label: t('nav.rooms'), icon: <IconFlag /> },
+    { to: '/user/contests', label: t('nav.contests'), icon: <IconTrophy /> },
+    { to: '/user/certificates', label: t('nav.certificates'), icon: <IconAward /> },
+    { to: '/user/support', label: t('nav.supportCenter'), icon: <IconHeadset /> },
+    { to: '/user/profile', label: t('common.profile'), icon: <IconUser /> },
+    { to: '/user/settings', label: t('nav.settings'), icon: <IconSettings /> },
+  ]
+  const menuLinks = pageMenuLinks.length > 0 ? pageMenuLinks : defaultMenuLinks
 
   const mainLinks = [
     { label: t('site.nav.home'), to: '/', end: true, icon: <IconHome className="w-4 h-4" /> },
