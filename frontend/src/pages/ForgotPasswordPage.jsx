@@ -79,44 +79,44 @@ function ForgotPasswordPage() {
           {SHOW_TRANSLATION && <LanguageSwitcher />}
         </div>
 
-        <h1 className="text-2xl font-bold text-white mb-1 text-center lg:font-display lg:text-3xl lg:text-left">
+        <h1 className="text-2xl font-bold text-white mb-1 text-center lg:font-display lg:text-4xl lg:text-left">
           {t('auth.forgotPasswordTitle')}
         </h1>
-        <p className="text-neutral-400 text-sm text-center mb-6 lg:text-left lg:mb-8">
+        <p className="text-neutral-400 text-base text-center mb-6 lg:text-left lg:mb-10">
           {step === 1
             ? t('auth.forgotPasswordStep1Subtitle')
             : t('auth.forgotPasswordStep2Subtitle')}
         </p>
 
         {errorMessage && (
-          <div className="mb-4 px-4 py-2 rounded-lg bg-red-950 border border-red-900 text-red-400 text-sm">
+          <div className="mb-5 px-4 py-3 rounded-lg bg-red-950 border border-red-900 text-red-400 text-sm">
             {errorMessage}
           </div>
         )}
 
         {successMessage && (
-          <div className="mb-4 px-4 py-2 rounded-lg bg-blue-950 border border-blue-900 text-blue-400 text-sm">
+          <div className="mb-5 px-4 py-3 rounded-lg bg-blue-950 border border-blue-900 text-blue-400 text-sm">
             {successMessage}
           </div>
         )}
 
         {step === 1 && (
           <form onSubmit={handleSendOtp}>
-            <label className="block text-sm text-neutral-300 mb-1">{t('auth.email')}</label>
+            <label className="block text-base text-neutral-300 mb-2">{t('auth.email')}</label>
             <input
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@example.com"
               required
-              className="w-full mb-6 px-4 py-2 rounded-lg bg-neutral-800 text-white
+              className="w-full mb-8 px-4 py-3 text-base rounded-lg bg-neutral-800 text-white
                          border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-2 rounded-lg bg-blue-400 text-black font-semibold
+              className="w-full py-3 text-base rounded-lg bg-blue-400 text-black font-semibold
                          hover:bg-blue-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? t('auth.sendingOtp') : t('auth.sendOtp')}
@@ -126,7 +126,7 @@ function ForgotPasswordPage() {
 
         {step === 2 && (
           <form onSubmit={handleResetPassword}>
-            <label className="block text-sm text-neutral-300 mb-1">{t('auth.otp')}</label>
+            <label className="block text-base text-neutral-300 mb-2">{t('auth.otp')}</label>
             <input
               type="text"
               value={otp}
@@ -134,12 +134,12 @@ function ForgotPasswordPage() {
               placeholder="6-digit code"
               maxLength={6}
               required
-              className="w-full mb-4 px-4 py-2 rounded-lg bg-neutral-800 text-white
+              className="w-full mb-5 px-4 py-3 text-base rounded-lg bg-neutral-800 text-white
                          border border-neutral-700 focus:outline-none focus:border-blue-400 tracking-widest"
             />
 
-            <label className="block text-sm text-neutral-300 mb-1">{t('auth.newPassword')}</label>
-            <div className="relative mb-4">
+            <label className="block text-base text-neutral-300 mb-2">{t('auth.newPassword')}</label>
+            <div className="relative mb-5">
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={newPassword}
@@ -147,7 +147,7 @@ function ForgotPasswordPage() {
                 placeholder="New password"
                 required
                 minLength={6}
-                className="w-full px-4 py-2 pr-10 rounded-lg bg-neutral-800 text-white
+                className="w-full px-4 py-3 pr-10 text-base rounded-lg bg-neutral-800 text-white
                            border border-neutral-700 focus:outline-none focus:border-blue-400"
               />
               <button
@@ -159,7 +159,7 @@ function ForgotPasswordPage() {
               </button>
             </div>
 
-            <label className="block text-sm text-neutral-300 mb-1">{t('auth.confirmNewPassword')}</label>
+            <label className="block text-base text-neutral-300 mb-2">{t('auth.confirmNewPassword')}</label>
             <input
               type={showPassword ? 'text' : 'password'}
               value={confirmPassword}
@@ -167,14 +167,14 @@ function ForgotPasswordPage() {
               placeholder="Confirm new password"
               required
               minLength={6}
-              className="w-full mb-6 px-4 py-2 rounded-lg bg-neutral-800 text-white
+              className="w-full mb-8 px-4 py-3 text-base rounded-lg bg-neutral-800 text-white
                          border border-neutral-700 focus:outline-none focus:border-blue-400"
             />
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-2 rounded-lg bg-blue-400 text-black font-semibold
+              className="w-full py-3 text-base rounded-lg bg-blue-400 text-black font-semibold
                          hover:bg-blue-300 transition disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? t('auth.resetting') : t('auth.resetPassword')}
@@ -183,14 +183,14 @@ function ForgotPasswordPage() {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="w-full mt-3 text-xs text-neutral-500 hover:text-neutral-300"
+              className="w-full mt-4 text-sm text-neutral-500 hover:text-neutral-300"
             >
               {t('auth.useDifferentEmail')}
             </button>
           </form>
         )}
 
-        <p className="text-center text-sm text-neutral-400 mt-6 lg:text-left">
+        <p className="text-center text-base text-neutral-400 mt-8 lg:text-left">
           {t('auth.rememberedPassword')}{' '}
           <Link to="/login" className="text-blue-400 hover:underline">
             {t('common.logIn')}

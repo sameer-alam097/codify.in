@@ -4,7 +4,7 @@ import { IconCheck } from './Icons.jsx'
 
 function AuthSidePanel() {
   return (
-    <div className="hidden lg:flex flex-col justify-between w-1/2 bg-neutral-950 border-r border-neutral-800 p-12 xl:p-16">
+    <div className="hidden lg:flex flex-col justify-between w-1/2 bg-neutral-950 border-r border-neutral-800 p-12 xl:p-16 pt-6 xl:pt-8">
 
       <Link to="/" className="font-display font-bold text-xl xl:text-2xl text-white flex items-center gap-3 w-fit hover:opacity-90 transition">
         <LogoMark className="w-10 h-10" />
