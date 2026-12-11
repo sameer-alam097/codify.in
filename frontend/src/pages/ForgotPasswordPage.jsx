@@ -70,7 +70,7 @@ function ForgotPasswordPage() {
       <div className="flex flex-1">
       <AuthSidePanel />
       <div className="w-full lg:w-1/2 flex items-start lg:items-center justify-center px-4 pt-4 pb-10 lg:py-10">
-      <div className="w-full max-w-md bg-neutral-900 rounded-2xl p-8 shadow-lg border border-neutral-800 lg:bg-transparent lg:p-0 lg:shadow-none lg:border-0">
+      <div className="auth-card w-full max-w-md bg-neutral-900 rounded-2xl p-8 shadow-lg border border-neutral-800 lg:bg-transparent lg:p-0 lg:shadow-none lg:border-0">
 
         <div className="flex items-center justify-between mb-6 lg:mb-3">
           <Link to="/" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition">

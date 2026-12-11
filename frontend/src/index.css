@@ -460,3 +460,10 @@ body.light-mode [class*="border-accent/"], body:not(.light-mode) [class*="border
 body.light-mode .hover\:bg-accent:hover, body:not(.light-mode) .hover\:bg-accent:hover { background-color: #3b82f6 !important; }
 body.light-mode .hover\:text-accent:hover, body:not(.light-mode) .hover\:text-accent:hover { color: #3b82f6 !important; }
 ::selection { background: rgba(96, 165, 250, 0.35); }
+
+/* Forgot password: no card on desktop, same as login */
+@media (min-width: 1024px) {
+  body .auth-card.bg-neutral-900 {
+    background-color: transparent !important;
+  }
+}
