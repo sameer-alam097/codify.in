@@ -1,4 +1,4 @@
-import LogoMark from '../components/LogoMark.jsx'
+import SiteNavbar from '../components/SiteNavbar.jsx'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -64,13 +64,14 @@ function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white flex items-center justify-center px-4">
+    <div className="min-h-screen bg-black text-white flex flex-col">
+      <SiteNavbar />
+      <div className="flex flex-1 items-start justify-center px-4 pt-4 pb-10">
       <div className="w-full max-w-md bg-neutral-900 rounded-2xl p-8 shadow-lg border border-neutral-800">
 
         <div className="flex items-center justify-between mb-6">
-          <Link to="/" className="flex items-center gap-2 font-bold text-lg text-white">
-            <LogoMark className="w-7 h-7" />
-            Codify.in
+          <Link to="/" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition">
+            ← {t('common.backToHome')}
           </Link>
           {SHOW_TRANSLATION && <LanguageSwitcher />}
         </div>
@@ -192,6 +193,7 @@ function ForgotPasswordPage() {
             {t('common.logIn')}
           </Link>
         </p>
+      </div>
       </div>
     </div>
   )

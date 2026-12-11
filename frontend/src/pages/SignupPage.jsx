@@ -1,4 +1,4 @@
-import LogoMark from '../components/LogoMark.jsx'
+import SiteNavbar from '../components/SiteNavbar.jsx'
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -70,24 +70,24 @@ function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex">
+    <div className="min-h-screen bg-black flex flex-col">
+
+      <SiteNavbar />
+
+      <div className="flex flex-1">
 
       <AuthSidePanel />
 
-      <div className="w-full lg:w-1/2 flex items-center justify-center px-4 py-12">
+      <div className="w-full lg:w-1/2 flex items-start justify-center px-4 pt-4 pb-10">
         <div className="w-full max-w-md">
 
-          <div className="flex items-center justify-between mb-6">
-            <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-blue-400 transition">
+          <div className="flex items-center justify-between mb-3">
+            <Link to="/" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-400 text-black text-sm font-semibold hover:bg-blue-300 transition">
               ← {t('common.backToHome')}
             </Link>
             {SHOW_TRANSLATION && <LanguageSwitcher />}
           </div>
 
-          <Link to="/" className="flex lg:hidden items-center justify-center gap-2 text-center font-display font-bold text-lg text-white mb-8">
-            <LogoMark className="w-7 h-7" />
-            Codify.in
-          </Link>
 
           <h1 className="font-display text-3xl font-bold text-white mb-1">
             {t('auth.createAccount')}
@@ -207,7 +207,9 @@ function SignupPage() {
             <div className="flex-1 h-px bg-neutral-800" />
           </div>
 
-          <div className="flex justify-center [&>div]:w-full">
+          {/* Google's button is a fixed 40px; scale it to match the 44px Log In button */}
+          <div className="h-11">
+            <div className="flex justify-center [&>div]:w-full origin-top-left" style={{ width: '90.909%', transform: 'scale(1.1)' }}>
             <GoogleLogin
               onSuccess={handleGoogleSuccess}
               onError={() => setErrorMessage(t('auth.googleSignInFailed'))}
@@ -216,6 +218,7 @@ function SignupPage() {
               width="100%"
               text="signup_with"
             />
+            </div>
           </div>
 
           <p className="text-neutral-500 text-sm mt-6">
@@ -226,6 +229,7 @@ function SignupPage() {
           </p>
 
         </div>
+      </div>
       </div>
     </div>
   )

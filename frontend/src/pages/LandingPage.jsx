@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LANGUAGES } from '../utils/languages.js'
-import { IconFolder, IconTrophy, IconFlag, IconGlobe, IconAward, IconHeadset } from '../components/Icons.jsx'
+import { IconFolder, IconTrophy, IconFlag, IconGlobe, IconAward, IconHeadset, IconRocket, IconLogIn } from '../components/Icons.jsx'
 import SiteNavbar from '../components/SiteNavbar.jsx'
 import SiteFooter from '../components/SiteFooter.jsx'
 import HeroEditor from '../components/HeroEditor.jsx'
@@ -128,8 +128,8 @@ function LandingPage() {
           </h1>
           <p style={{ '--d': '340ms' }} className="hrise mb-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg lg:text-[22px]">{t('landing.heroDescription')}</p>
           <div style={{ '--d': '460ms' }} className="hrise mb-6 flex flex-wrap gap-4">
-            <Link to="/signup" className="rounded-full bg-accent px-8 py-3.5 text-sm font-bold text-black hover:opacity-90 lg:px-9 lg:text-[17px]">{t('landing.getStarted')}</Link>
-            <Link to="/login" className="rounded-full border border-border px-8 py-3.5 text-sm font-semibold hover:bg-surface-2 lg:px-9 lg:text-[17px]">{t('common.logIn')}</Link>
+            <Link to="/signup" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-8 py-3.5 text-sm font-bold text-black hover:opacity-90 sm:w-auto lg:px-9 lg:text-[17px]"><IconRocket className="h-4 w-4 lg:h-5 lg:w-5" />{t('landing.getStarted')}</Link>
+            <Link to="/login" className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-border px-8 py-3.5 text-sm font-semibold hover:bg-surface-2 sm:w-auto lg:px-9 lg:text-[17px]"><IconLogIn className="h-4 w-4 lg:h-5 lg:w-5" />{t('common.logIn')}</Link>
           </div>
           <div style={{ '--d': '580ms' }} className="hrise flex flex-wrap gap-x-14 gap-y-5">
             {['Languages', 'AutoGrading', 'Leaderboard'].map((k) => (

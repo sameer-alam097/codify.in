@@ -290,3 +290,4 @@ export const IconPrinter = mk('IconPrinter', <><path d="M6 18H4a2 2 0 0 1-2-2v-5
 export const IconX = mk('IconX', <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></>)
 export const IconCheckCircle = mk('IconCheckCircle', <><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></>)
 export const IconXCircle = mk('IconXCircle', <><circle cx="12" cy="12" r="10" /><path d="m15 9-6 6" /><path d="m9 9 6 6" /></>)
+export const IconLogIn = mk('IconLogIn', <><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /></>)
