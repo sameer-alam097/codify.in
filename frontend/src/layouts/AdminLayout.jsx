@@ -2,7 +2,6 @@ import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import SiteNavbar from '../components/SiteNavbar.jsx'
 import SidebarAccountCard from '../components/SidebarAccountCard.jsx'
-import SidebarShell from '../components/SidebarShell.jsx'
 import useAppScale from '../hooks/useAppScale.js'
 import { IconGrid, IconFolder, IconUsers, IconShield, IconListChecks, IconTrophy, IconAward, IconHeadset, IconPlus, IconSettings, IconUser } from '../components/Icons.jsx'
 
@@ -28,11 +27,11 @@ function AdminLayout() {
     <div className="h-screen bg-black text-white flex flex-col overflow-hidden">
 
       {/* Same top nav as the user side and the public site */}
-      <SiteNavbar />
+      <SiteNavbar menuLinks={sidebarLinks} />
 
       <div className="flex flex-1 overflow-hidden">
 
-        <SidebarShell className="w-[15rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col shrink-0 h-full overflow-y-auto bg-black">
+        <aside className="hidden lg:flex w-[15rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex-col shrink-0 h-full overflow-y-auto bg-black">
           <nav className="flex-1 space-y-1">
             {sidebarLinks.map((link) => (
               <NavLink
@@ -51,9 +50,9 @@ function AdminLayout() {
           </nav>
 
           <SidebarAccountCard label={t('nav.adminAccount', 'Admin Account')} />
-        </SidebarShell>
+        </aside>
 
-        <main className="flex-1 p-5 overflow-y-auto">
+        <main className="flex-1 p-4 lg:p-5 overflow-y-auto">
           <Outlet />
         </main>
 

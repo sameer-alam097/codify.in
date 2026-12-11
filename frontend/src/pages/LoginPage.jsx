@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { GoogleLogin } from '@react-oauth/google'
 import { loginUser, googleAuth } from '../services/authService.js'
 import AuthSidePanel from '../components/AuthSidePanel.jsx'
+import { SHOW_TRANSLATION } from '../config/features.js'
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
 import { IconEye, IconEyeOff } from '../components/Icons.jsx'
 
@@ -82,7 +83,7 @@ function LoginPage() {
             <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-blue-400 transition">
               ← {t('common.backToHome')}
             </Link>
-            <LanguageSwitcher />
+            {SHOW_TRANSLATION && <LanguageSwitcher />}
           </div>
 
           <Link to="/" className="flex lg:hidden items-center justify-center gap-2 text-center font-display font-bold text-lg text-white mb-8">

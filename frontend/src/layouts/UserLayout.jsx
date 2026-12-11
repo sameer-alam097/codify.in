@@ -3,7 +3,6 @@ import { useLocation, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import SiteNavbar from '../components/SiteNavbar.jsx'
 import SidebarAccountCard from '../components/SidebarAccountCard.jsx'
-import SidebarShell from '../components/SidebarShell.jsx'
 import useAppScale from '../hooks/useAppScale.js'
 import AiChatWidget from '../components/AiChatWidget.jsx'
 import PageGuard from '../components/PageGuard.jsx'
@@ -66,6 +65,9 @@ function UserLayout() {
     { label: t('nav.settings'), icon: <IconSettings />, path: '/user/settings' },
   ]
 
+  // Flat list for the mobile "Menu" button in the navbar
+  const menuLinks = sidebarItems.map((item) => ({ to: item.path, label: item.label, icon: item.icon, end: item.path === '/user' }))
+
   // Auto-open the submenu that matches the current page
   const activeParent = sidebarItems.find(
     (item) => item.children && location.pathname.startsWith(item.path)
@@ -90,11 +92,11 @@ function UserLayout() {
     <div className="h-screen bg-black text-white flex flex-col overflow-hidden">
 
       {/* Same top nav as the public site, so it never disappears */}
-      <SiteNavbar />
+      <SiteNavbar menuLinks={menuLinks} />
 
       <div className="flex flex-1 overflow-hidden">
 
-        <SidebarShell className="w-[14rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex flex-col shrink-0 h-full overflow-y-auto bg-black">
+        <aside className="hidden lg:flex w-[14rem] border-r border-neutral-800 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden flex-col shrink-0 h-full overflow-y-auto bg-black">
           <nav className="flex-1 space-y-1">
             {sidebarItems.map((item) => {
               const hasChildren = Boolean(item.children)
@@ -152,9 +154,9 @@ function UserLayout() {
           </nav>
 
           <SidebarAccountCard label={t('nav.userAccount', 'User Account')} />
-        </SidebarShell>
+        </aside>
 
-        <main className="flex-1 px-4 md:px-10 py-5 overflow-y-auto">
+        <main className="flex-1 px-4 lg:px-10 py-5 overflow-y-auto">
           <PageGuard>
             <Outlet />
           </PageGuard>

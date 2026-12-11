@@ -340,19 +340,19 @@ function UserProblemsPage() {
                   onClick={() => setOpenTopics((prev) => ({ ...prev, [topic]: !prev[topic] }))}
                   aria-expanded={isOpen}
                   disabled={hasFilter}
-                  className="w-full text-left px-5 py-6 grid items-center gap-x-5 gap-y-3 grid-cols-[44px_minmax(0,1fr)_auto_20px] md:grid-cols-[48px_minmax(0,1fr)_minmax(160px,320px)_64px_20px] disabled:cursor-default"
+                  className="w-full text-left px-4 py-4 md:px-5 md:py-6 grid items-center gap-x-3 gap-y-2.5 md:gap-x-5 md:gap-y-3 grid-cols-[40px_minmax(0,1fr)_auto_20px] md:grid-cols-[48px_minmax(0,1fr)_minmax(160px,320px)_64px_20px] disabled:cursor-default"
                 >
                   <span
-                    className="w-11 h-11 md:w-12 md:h-12 rounded-xl grid place-items-center"
+                    className="row-start-1 col-start-1 md:row-auto md:col-auto w-10 h-10 md:w-12 md:h-12 rounded-xl grid place-items-center"
                     style={{ color: meta.color, backgroundColor: `color-mix(in srgb, ${meta.color} 16%, transparent)` }}
                   >
                     <Svg className="w-[22px] h-[22px]">{meta.icon}</Svg>
                   </span>
 
-                  <div className="min-w-0">
-                    <h3 className="text-[17px] font-semibold leading-snug" style={{ fontFamily: 'var(--font-display)' }}>{topic}</h3>
-                    {meta.desc && <p className="text-[13px] text-neutral-400 mt-1">{meta.desc}</p>}
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-neutral-400">
+                  <div className="contents md:block md:min-w-0">
+                    <h3 className="row-start-1 col-start-2 col-span-2 min-w-0 truncate md:whitespace-normal md:overflow-visible text-[17px] font-semibold leading-snug" style={{ fontFamily: 'var(--font-display)' }}>{topic}</h3>
+                    {meta.desc && <p className="col-span-full text-[13px] leading-relaxed text-neutral-400 md:mt-1">{meta.desc}</p>}
+                    <div className="col-start-1 col-span-2 flex flex-wrap gap-x-4 gap-y-1 md:mt-2 text-xs text-neutral-400">
                       {LEVELS.map((l) => {
                         const n = topicAll.filter((p) => p.difficulty === l).length
                         return n ? (
@@ -368,10 +368,10 @@ function UserProblemsPage() {
                     <div className="h-full rounded-full bg-blue-400 transition-all" style={{ width: `${pct}%` }} />
                   </div>
 
-                  <span className="text-right text-[13px] font-semibold font-mono">
+                  <span className="col-start-3 col-span-2 justify-self-end md:col-auto md:col-span-1 md:justify-self-auto text-right text-[13px] font-semibold font-mono">
                     {solvedCount}<span className="text-neutral-500 font-medium">/{topicAll.length}</span>
                   </span>
-                  <svg className={`w-4 h-4 text-neutral-400 transition-transform ${isOpen ? 'rotate-180' : ''} ${hasFilter ? 'opacity-0' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  <svg className={`row-start-1 col-start-4 md:row-auto md:col-auto w-4 h-4 text-neutral-400 transition-transform ${isOpen ? 'rotate-180' : ''} ${hasFilter ? 'opacity-0' : ''}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 </button>
 
                 {isOpen && (

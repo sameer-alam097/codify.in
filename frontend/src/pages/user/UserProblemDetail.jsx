@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { getAllProblems } from '../../services/problemService.js'
 import { runCode } from '../../services/executionService.js'
 import { translateText } from '../../services/translationService.js'
+import { SHOW_TRANSLATION } from '../../config/features.js'
 import { createSubmission, getMySubmissions } from '../../services/submissionService.js'
 import { formatVerdict } from '../../utils/formatVerdict.js'
 import { LANGUAGES, getStarterCode, getMonacoLanguage } from '../../utils/languages.js'
@@ -344,6 +345,7 @@ function UserProblemDetailPage() {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
+                {SHOW_TRANSLATION && (
                 <Select
                   value={translateLang}
                   onChange={(event) => handleTranslateDescription(event.target.value)}
@@ -361,6 +363,7 @@ function UserProblemDetailPage() {
                   <option value="kn">ಕನ್ನಡ</option>
                   <option value="es">Español</option>
                 </Select>
+                )}
                 {problem.hint && (
                 <button
                   onClick={() => setShowHint(!showHint)}

@@ -5,6 +5,7 @@ import LanguageDetector from 'i18next-browser-languagedetector'
 import en from './locales/en.json'
 import hi from './locales/hi.json'
 import { getCachedLanguageBundle } from './dynamicTranslate.js'
+import { SHOW_TRANSLATION } from '../config/features.js'
 
 const resources = {
   en: { translation: en },
@@ -26,6 +27,12 @@ i18n
     },
   })
   .then(() => {
+    // Translation band hai: hamesha English dikhao
+    if (!SHOW_TRANSLATION) {
+      i18n.changeLanguage('en')
+      return
+    }
+
     // en/hi ship as static files above. Every other language (bn, ta, te,
     // mr, gu, kn, ...) is built on demand by translating en.json through
     // Google Translate and cached in localStorage — see dynamicTranslate.js

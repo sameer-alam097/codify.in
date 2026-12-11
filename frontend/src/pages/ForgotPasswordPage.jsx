@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { forgotPassword, resetPassword } from '../services/authService.js'
+import { SHOW_TRANSLATION } from '../config/features.js'
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
 import { IconEye, IconEyeOff } from '../components/Icons.jsx'
 
@@ -71,7 +72,7 @@ function ForgotPasswordPage() {
             <LogoMark className="w-7 h-7" />
             Codify.in
           </Link>
-          <LanguageSwitcher />
+          {SHOW_TRANSLATION && <LanguageSwitcher />}
         </div>
 
         <h1 className="text-2xl font-bold text-white mb-1 text-center">
