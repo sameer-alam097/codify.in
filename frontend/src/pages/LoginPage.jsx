@@ -80,7 +80,7 @@ function LoginPage() {
 
       <AuthSidePanel />
 
-      <div className="w-full lg:w-1/2 flex items-start justify-center px-4 pt-4 pb-10">
+      <div className="w-full lg:w-1/2 flex items-start lg:items-center justify-center px-4 pt-4 pb-10 lg:py-10">
         <div className="w-full max-w-md">
 
           <div className="flex items-center justify-between mb-3">
